@@ -98,6 +98,25 @@ textarea{width:100%;min-height:200px;border-radius:16px}
 .board li b{margin-left:auto;font-size:20px}
 .bar{height:8px;background:#fff2;border-radius:6px;overflow:hidden;width:100%}
 .bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.yearbox{width:100%}
+.yearbox output{display:block;font-size:clamp(48px,9vw,72px);font-weight:800;color:var(--sun);line-height:1}
+.yearbox input{width:100%;accent-color:var(--red);min-height:44px}
+.yearbox .ends{display:flex;justify-content:space-between;font-size:13px;color:#b9aec4}
+.fyear{display:flex;align-items:center;gap:14px;margin:10px 0}
+.fyear span:first-of-type{font-size:clamp(48px,9vw,80px);font-weight:800;color:var(--red);line-height:1}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
+.fcard{background:var(--soft);border:3px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;color:var(--ink);font-weight:400}
+.fcard:hover,.fcard.sel{border-color:var(--red)}
+.fcard b{font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.fcard small{color:var(--mute)}
+.fcard .row2 button{min-height:36px;padding:6px 12px;font-size:14px}
+.tl{list-style:none;margin:20px 0;padding:0 0 0 24px;border-left:4px solid var(--red);display:flex;flex-direction:column;gap:12px}
+.tl li{display:flex;align-items:center;gap:14px;position:relative}
+.tl li::before{content:'';position:absolute;left:-33px;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
+.tl .y{font-weight:800;font-size:22px;width:3em;flex:none}
+.tl img,.tl .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--line);flex:none}
+.tl .t b{display:block;line-height:1.2}
+.tl .t small{color:var(--mute)}
 .hide{display:none!important}
 footer{background:var(--deep);color:#b9aec4;font-size:14px;padding-block:24px}
 footer a{color:#fff}
@@ -107,7 +126,7 @@ footer a{color:#fff}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#accueil"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ff4d2e"/><circle cx="15" cy="15" r="5" fill="#1a1423"/><circle cx="15" cy="15" r="1.6" fill="#fff"/></svg>Mélodrome</a>
-  <nav><a href="#accueil">Accueil</a><a href="#tournoi">Tournoi</a><a href="#blindtest">Blind test</a></nav>
+  <nav><a href="#accueil">Accueil</a><a href="#tournoi">Tournoi</a><a href="#blindtest">Blind test</a><a href="#annee">Quelle année ?</a><a href="#frise">Ma frise</a></nav>
 </div></header>
 
 <main>
@@ -115,8 +134,8 @@ footer a{color:#fff}
   <div class="hero"><div class="wrap">
     <div>
       <h1>Les tubes de votre jeunesse, en jeu</h1>
-      <p>Années 80, 90, 2000, rap français, slows de boum : faites s'affronter les morceaux qui ont marqué votre vie, ou prouvez que vous les reconnaissez en trois notes. Seul ou entre amis, sur le même écran.</p>
-      <div class="opts"><button id="go-t">Lancer un tournoi</button><button id="go-o">Jouer au blind test</button></div>
+      <p>Années 70, 80, 90, 2000, rap français, R&amp;B, tubes de l'été, slows de boum : faites s'affronter les morceaux qui ont marqué votre vie, ou prouvez que vous les reconnaissez en trois notes. Seul ou entre amis, sur le même écran.</p>
+      <div class="opts"><button id="go-t">Lancer un tournoi</button><button id="go-o">Jouer au blind test</button><button id="go-a">Quelle année ?</button></div>
     </div>
     <svg viewBox="0 0 400 260" aria-hidden="true">
       <rect x="20" y="30" width="360" height="210" rx="22" fill="#1a1423"/>
@@ -142,6 +161,18 @@ footer a{color:#fff}
       <h2>Blind test</h2>
       <p>Un extrait se lance, quatre réponses s'affichent. Trouvez le bon tube le plus vite possible. Réglez la difficulté avec la durée de l'extrait.</p>
       <a class="btn" href="#blindtest">Jouer</a>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 110" aria-hidden="true"><rect x="20" y="20" width="160" height="70" rx="14" fill="#1a1423"/><text x="100" y="72" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="44" fill="#ffc83d">1987</text><path d="M30 100h140" stroke="#ff4d2e" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="100" r="9" fill="#36c5f0"/></svg>
+      <h2>Quelle année ?</h2>
+      <p>Un tube, sa pochette, son extrait : à vous de deviner son année de sortie. Pile la bonne année rapporte 100 points, et on marque encore si on tombe tout près.</p>
+      <a class="btn" href="#annee">Jouer</a>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 110" aria-hidden="true"><path d="M20 60h160" stroke="#ff4d2e" stroke-width="6" stroke-linecap="round"/><g fill="#1a1423"><rect x="28" y="20" width="34" height="34" rx="6"/><rect x="83" y="66" width="34" height="34" rx="6"/><rect x="138" y="20" width="34" height="34" rx="6"/></g><g fill="#ffc83d"><circle cx="45" cy="60" r="7"/><circle cx="100" cy="60" r="7"/><circle cx="155" cy="60" r="7"/></g></svg>
+      <h2>Ma frise 1990–2010</h2>
+      <p>Un titre par année, de 1990 à 2010, en français ou du monde entier : composez la bande-son de votre vie et téléchargez-la en image pour la partager.</p>
+      <a class="btn" href="#frise">Créer ma frise</a>
     </div>
   </div>
 
@@ -203,6 +234,57 @@ footer a{color:#fff}
   </div>
   <div id="o-end" class="hide"></div>
 </div></div>
+<div class="view" id="v-annee"><div class="wrap stage">
+  <div id="a-setup">
+    <h1>Quelle année ?</h1>
+    <p>On vous montre un tube : glissez le curseur sur son année de sortie. Pile la bonne année : 100 points. À 1 an près : 75. À 2 ans : 50. À 3 ans : 30. À 5 ans : 10.</p>
+    <h3>Thème</h3><div class="opts" id="a-themes"></div>
+    <p id="a-who"></p>
+    <p class="load" id="a-msg"></p>
+    <button class="red" id="a-start">Commencer</button>
+  </div>
+  <div id="a-play" class="quiz hide">
+    <div class="player">
+      <div class="turn" id="a-turn"></div>
+      <div class="bar"><i id="a-prog"></i></div>
+      <div class="reveal" id="a-track"></div>
+      <button class="alt" id="a-listen" style="background:#fff1;color:#fff;border-color:#fff3">▶ Écouter l'extrait</button>
+      <div class="yearbox"><output id="a-out">1990</output><input type="range" id="a-range" min="1975" max="2010" value="1990" aria-label="Année de sortie"><div class="ends"><span>1975</span><span>2010</span></div></div>
+      <div class="row2"><button class="alt" id="a-minus" style="background:#fff1;color:#fff;border-color:#fff3" aria-label="Un an de moins">−1</button><button class="alt" id="a-plus" style="background:#fff1;color:#fff;border-color:#fff3" aria-label="Un an de plus">+1</button><button class="red" id="a-ok">Valider</button></div>
+      <div id="a-fb" style="font-weight:700;min-height:1.5em"></div>
+      <button id="a-next" class="hide" style="background:#fff;color:#1a1423">Manche suivante</button>
+    </div>
+    <div class="board"><h3>Scores</h3><ol id="a-board"></ol><p class="note" id="a-best"></p><button class="alt" id="a-quit" style="margin-top:12px">Arrêter la partie</button></div>
+  </div>
+  <div id="a-end" class="hide"></div>
+</div></div>
+<div class="view" id="v-frise"><div class="wrap stage">
+  <div id="f-step1">
+    <h1>Ma frise 1990–2010</h1>
+    <p>Un titre par année, de 1990 à 2010 : choisissez ceux qui ont marqué votre vie, et repartez avec votre frise à partager. Pas de score, juste pour le plaisir.</p>
+    <h3>1. Quel univers ?</h3>
+    <div class="opts" id="f-scope"><label><input type="radio" name="fs" value="fr" checked>Français</label><label><input type="radio" name="fs" value="monde">Monde (succès en France)</label></div>
+    <h3>2. Quel genre ?</h3>
+    <div class="opts" id="f-genre"></div>
+    <button class="red" id="f-go">C'est parti</button>
+  </div>
+  <div id="f-play" class="hide">
+    <div class="row2" style="justify-content:space-between"><p class="note" id="f-ctx" style="margin:0"></p><button class="alt" id="f-quit">Recommencer</button></div>
+    <div class="fyear"><button class="alt" id="f-prev" aria-label="Année précédente">←</button><span id="f-year">1990</span><span class="note" id="f-count"></span></div>
+    <div class="bar" style="background:var(--line)"><i id="f-prog"></i></div>
+    <p class="load" id="f-msg"></p>
+    <div class="fgrid" id="f-cands"></div>
+    <form class="row" id="f-search" style="margin-top:18px"><input id="f-q" placeholder="Un autre titre de cette année ? Artiste, titre…" aria-label="Rechercher un autre titre" style="flex:1 1 260px"><button class="alt">Chercher</button><button type="button" class="alt" id="f-skip">Passer cette année</button></form>
+    <div class="fgrid" id="f-res" style="margin-top:12px"></div>
+  </div>
+  <div id="f-end" class="hide">
+    <h1>Votre frise</h1>
+    <p id="f-endctx" class="note"></p>
+    <div class="opts"><button class="red" id="f-png">Télécharger l'image</button><button class="alt" id="f-copy">Copier la liste</button><button class="alt" id="f-again">Faire une autre frise</button></div>
+    <p class="note" id="f-expmsg"></p>
+    <ol class="tl" id="f-tl"></ol>
+  </div>
+</div></div>
 </main>
 
 <audio id="aud" preload="none"></audio>
@@ -218,13 +300,65 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* ---------- Thèmes ---------- */
 const THEMES=[
- {id:'80',l:'Années 80',items:["Michael Jackson – Billie Jean","a-ha – Take On Me","Queen – Another One Bites the Dust","Madonna – Like a Virgin","Cyndi Lauper – Girls Just Want to Have Fun","Europe – The Final Countdown","Indochine – L'aventurier","Daniel Balavoine – L'Aziza","Jean-Jacques Goldman – Quand la musique est bonne","Desireless – Voyage voyage","Wham! – Wake Me Up Before You Go-Go","Rick Astley – Never Gonna Give You Up","Whitney Houston – I Wanna Dance with Somebody","Bon Jovi – Livin' on a Prayer","Gold – Capitaine abandonné","Toto – Africa","Étienne Daho – Week-end à Rome","Kim Wilde – Kids in America"]},
- {id:'90',l:'Années 90',items:["Nirvana – Smells Like Teen Spirit","Spice Girls – Wannabe","Backstreet Boys – I Want It That Way","Britney Spears – ...Baby One More Time","Céline Dion – My Heart Will Go On","2Be3 – Partir un jour","Haddaway – What Is Love","Dr. Alban – It's My Life","Ace of Base – All That She Wants","Coolio – Gangsta's Paradise","Oasis – Wonderwall","Mylène Farmer – Désenchantée","Khaled – Aïcha","Los del Rio – Macarena","Eiffel 65 – Blue (Da Ba Dee)","Daft Punk – Around the World","Lou Bega – Mambo No. 5","Alanis Morissette – Ironic"]},
- {id:'2000',l:'Années 2000',items:["Daft Punk – One More Time","Eminem – Without Me","Beyoncé – Crazy in Love","Shakira – Hips Don't Lie","Kylie Minogue – Can't Get You Out of My Head","Outkast – Hey Ya!","Las Ketchup – Aserejé","Diam's – La boulette","Corneille – Parce qu'on vient de loin","Amy Winehouse – Rehab","Rihanna – Umbrella","Lady Gaga – Poker Face","Black Eyed Peas – I Gotta Feeling","Kyo – Le chemin","Mika – Relax, Take It Easy","Alizée – Moi... Lolita","Usher – Yeah!","Nelly Furtado – Promiscuous"]},
- {id:'rap',l:'Rap FR 90–2000',items:["IAM – Je danse le Mia","Suprême NTM – La fièvre","MC Solaar – Bouge de là","Doc Gynéco – Né ici","Fonky Family – Art de rue","Ärsenik – Boxe avec les mots","113 – Tonton du bled","Booba – Ma définition","Diam's – DJ","Passi – Je zappe et je mate","Oxmo Puccino – L'enfant seul","Saïan Supa Crew – Angela","Sniper – Gravé dans la roche","Rohff – Qui est l'exemple ?","Lunatic – Le crime paie","Tandem – 93 Hardcore"]},
- {id:'slow',l:'Slows de boum',items:["Bryan Adams – (Everything I Do) I Do It for You","Scorpions – Still Loving You","Whitney Houston – I Will Always Love You","Richard Sanderson – Reality","Cutting Crew – (I Just) Died in Your Arms","Roxette – It Must Have Been Love","Aerosmith – I Don't Want to Miss a Thing","Boyz II Men – End of the Road","Francis Cabrel – Je l'aime à mourir","Berlin – Take My Breath Away","Céline Dion – Pour que tu m'aimes encore","K-Ci & JoJo – All My Life","Spandau Ballet – True","Phil Collins – Against All Odds","Lionel Richie – Hello","Guns N' Roses – November Rain"]}
+ {id:'70',l:'Années 70',items:["ABBA – Dancing Queen|1976","Bee Gees – Stayin' Alive|1977","Gloria Gaynor – I Will Survive|1978","Boney M. – Rasputin|1978","Village People – Y.M.C.A.|1978","Queen – Bohemian Rhapsody|1975","Patrick Hernandez – Born to Be Alive|1979","Claude François – Alexandrie Alexandra|1977","Earth, Wind & Fire – September|1978","Chic – Le Freak|1978","Donna Summer – I Feel Love|1977","Plastic Bertrand – Ça plane pour moi|1977","Sheila & B. Devotion – Spacer|1979","Supertramp – The Logical Song|1979","Eagles – Hotel California|1977","Kool & the Gang – Ladies' Night|1979","Cerrone – Supernature|1977","Dalida – Laissez-moi danser|1979","Michael Jackson – Don't Stop 'Til You Get Enough|1979","Lio – Banana Split|1979"]},
+ {id:'80',l:'Années 80',items:["Michael Jackson – Billie Jean|1983","a-ha – Take On Me|1985","Queen – Another One Bites the Dust|1980","Madonna – Like a Virgin|1984","Cyndi Lauper – Girls Just Want to Have Fun|1983","Europe – The Final Countdown|1986","Indochine – L'aventurier|1982","Daniel Balavoine – L'Aziza|1985","Jean-Jacques Goldman – Quand la musique est bonne|1982","Desireless – Voyage voyage|1986","Wham! – Wake Me Up Before You Go-Go|1984","Rick Astley – Never Gonna Give You Up|1987","Whitney Houston – I Wanna Dance with Somebody|1987","Bon Jovi – Livin' on a Prayer|1986","Gold – Capitaine abandonné|1985","Toto – Africa|1982","Étienne Daho – Week-end à Rome|1984","Kim Wilde – Kids in America|1981","Dire Straits – Money for Nothing|1985","Mylène Farmer – Libertine|1986","Images – Les Démons de minuit|1986","Elsa – T'en va pas|1986","Survivor – Eye of the Tiger|1982","Bonnie Tyler – Total Eclipse of the Heart|1983","Prince – Purple Rain|1984","Eurythmics – Sweet Dreams (Are Made of This)|1983","Soft Cell – Tainted Love|1981","Peter & Sloane – Besoin de rien, envie de toi|1984","Cock Robin – When Your Heart Is Weak|1985","Début de Soirée – Nuit de folie|1988"]},
+ {id:'90',l:'Années 90',items:["Nirvana – Smells Like Teen Spirit|1991","Spice Girls – Wannabe|1996","Backstreet Boys – I Want It That Way|1999","Britney Spears – ...Baby One More Time|1998","Céline Dion – My Heart Will Go On|1997","2Be3 – Partir un jour|1996","Haddaway – What Is Love|1993","Dr. Alban – It's My Life|1992","Ace of Base – All That She Wants|1992","Coolio – Gangsta's Paradise|1995","Oasis – Wonderwall|1995","Mylène Farmer – Désenchantée|1991","Khaled – Aïcha|1996","Eiffel 65 – Blue (Da Ba Dee)|1998","Daft Punk – Around the World|1997","Lou Bega – Mambo No. 5|1999","Alanis Morissette – Ironic|1996","Snap! – Rhythm Is a Dancer|1992","Corona – The Rhythm of the Night|1993","2 Unlimited – No Limit|1993","Gala – Freed from Desire|1996","Robert Miles – Children|1995","Fugees – Killing Me Softly|1996","Ricky Martin – Livin' la Vida Loca|1999","Larusso – Tu m'oublieras|1998","Ophélie Winter – Dieu m'a donné la foi|1995","Manau – La Tribu de Dana|1998","Cher – Believe|1998","Will Smith – Men in Black|1997","TLC – Waterfalls|1995"]},
+ {id:'2000',l:'Années 2000',items:["Daft Punk – One More Time|2000","Eminem – Without Me|2002","Beyoncé – Crazy in Love|2003","Shakira – Hips Don't Lie|2006","Kylie Minogue – Can't Get You Out of My Head|2001","Outkast – Hey Ya!|2003","Las Ketchup – Aserejé|2002","Diam's – La boulette|2006","Corneille – Parce qu'on vient de loin|2003","Amy Winehouse – Rehab|2006","Rihanna – Umbrella|2007","Lady Gaga – Poker Face|2008","Black Eyed Peas – I Gotta Feeling|2009","Kyo – Le chemin|2003","Mika – Relax, Take It Easy|2006","Alizée – Moi... Lolita|2000","Usher – Yeah!|2004","Nelly Furtado – Promiscuous|2006","Gnarls Barkley – Crazy|2006","The White Stripes – Seven Nation Army|2003","Coldplay – Viva la Vida|2008","Britney Spears – Toxic|2004","Shakira – Whenever, Wherever|2001","Justin Timberlake – SexyBack|2006","Christophe Maé – On s'attache|2007","Yannick Noah – Aux arbres citoyens|2006","Moby – Lift Me Up|2005","Bob Sinclar – Love Generation|2005","David Guetta – Love Is Gone|2007","Gorillaz – Feel Good Inc.|2005"]},
+ {id:'rap',l:'Rap FR 90–2000',items:["IAM – Je danse le Mia|1993","Suprême NTM – La fièvre|1995","MC Solaar – Bouge de là|1991","Doc Gynéco – Né ici|1996","Fonky Family – Art de rue|2001","Ärsenik – Boxe avec les mots|1998","113 – Tonton du bled|1999","Booba – Ma définition|2002","Diam's – DJ|2003","Passi – Je zappe et je mate|1997","Oxmo Puccino – L'enfant seul|1998","Saïan Supa Crew – Angela|1999","Sniper – Gravé dans la roche|2003","Rohff – Qui est l'exemple ?|2001","Lunatic – Le crime paie|2000","Tandem – 93 Hardcore|2005","IAM – Petit frère|1997","Suprême NTM – Ma Benz|1998","Mafia K'1 Fry – Pour ceux|2003","MC Solaar – Caroline|1991","Stomy Bugsy – Mon papa à moi est un gangster|1996","Disiz – J'pète les plombs|2000","Faf Larage – Pas le temps|1999"]},
+ {id:'rnb',l:'R&B 90–2000',items:["TLC – No Scrubs|1999","Destiny's Child – Say My Name|2000","Aaliyah – Try Again|2000","Mary J. Blige – Family Affair|2001","Usher – You Make Me Wanna...|1997","Ginuwine – Pony|1996","Brandy & Monica – The Boy Is Mine|1998","Lauryn Hill – Doo Wop (That Thing)|1998","Craig David – 7 Days|2000","Ne-Yo – So Sick|2006","Alicia Keys – Fallin'|2001","Ashanti – Foolish|2002","Nelly – Dilemma|2002","Blackstreet – No Diggity|1996","Montell Jordan – This Is How We Do It|1995","K-Maro – Femme like U|2004","Amel Bent – Ma philosophie|2004"]},
+ {id:'ete',l:"Tubes de l'été",items:["Kaoma – Lambada|1989","Las Ketchup – Aserejé|2002","Lou Bega – Mambo No. 5|1999","Images – Les Démons de minuit|1986","Gipsy Kings – Bamboléo|1987","O-Zone – Dragostea din tei|2003","Shakira – Waka Waka (This Time for Africa)|2010","Bob Marley – Could You Be Loved|1980","Lio – Banana Split|1979","Début de Soirée – Nuit de folie|1988","Crazy Frog – Axel F|2005","Benny Benassi – Satisfaction|2002","Bob Sinclar – World, Hold On|2006","Daddy Yankee – Gasolina|2004","Wes – Alane|1997","Gala – Freed from Desire|1996","Ricky Martin – Livin' la Vida Loca|1999","Boney M. – Rasputin|1978"]},
+ {id:'slow',l:'Slows de boum',items:["Bryan Adams – (Everything I Do) I Do It for You|1991","Scorpions – Still Loving You|1984","Whitney Houston – I Will Always Love You|1992","Richard Sanderson – Reality|1980","Cutting Crew – (I Just) Died in Your Arms|1986","Roxette – It Must Have Been Love|1990","Aerosmith – I Don't Want to Miss a Thing|1998","Boyz II Men – End of the Road|1992","Francis Cabrel – Je l'aime à mourir|1979","Berlin – Take My Breath Away|1986","Céline Dion – Pour que tu m'aimes encore|1995","K-Ci & JoJo – All My Life|1998","Spandau Ballet – True|1983","Phil Collins – Against All Odds|1984","Lionel Richie – Hello|1984","Guns N' Roses – November Rain|1992","Toni Braxton – Un-Break My Heart|1996","Mariah Carey – Hero|1993"]}
 ];
-const MIX={id:'mix',l:'Grand mix 1975–2000',items:THEMES.flatMap(t=>t.items)};
+const MIX={id:'mix',l:'Grand mix 1975–2010',items:[...new Set(THEMES.flatMap(t=>t.items))]};
+
+const FRISE={
+ fr:{rap:{
+  1990:["MC Solaar – Bouge de là","Benny B – Vous êtes fous !","Lionel D – Y'a pas de problème","Suprême NTM – Le monde de demain"],
+  1991:["MC Solaar – Caroline","MC Solaar – Qui sème le vent récolte le tempo","IAM – Planète Mars","IAM – Tam-tam de l'Afrique"],
+  1992:["MC Solaar – Victime de la mode","Ministère A.M.E.R. – Brigitte (femme de flic)"],
+  1993:["Suprême NTM – Pass pass le oinj","Suprême NTM – J'appuie sur la gâchette"],
+  1994:["IAM – Je danse le Mia","MC Solaar – Nouveau western","MC Solaar – La concubine de l'hémoglobine"],
+  1995:["Suprême NTM – La fièvre","Suprême NTM – Qu'est-ce qu'on attend","Suprême NTM – Paris sous les bombes","Alliance Ethnik – Respect","Alliance Ethnik – Simple et funky","Ménélik – Quelle aventure","Akhenaton – Bad Boys de Marseille"],
+  1996:["Doc Gynéco – Né ici","Doc Gynéco – Viens voir le docteur","Stomy Bugsy – Mon papa à moi est un gangster","Ministère A.M.E.R. – Sacrifice de poulets"],
+  1997:["IAM – Petit frère","IAM – Demain c'est loin","IAM – L'école du micro d'argent","Ménélik – Bye Bye","Passi – Je zappe et je mate","Fabe – Ça fait partie de mon passé"],
+  1998:["Suprême NTM – Ma Benz","Suprême NTM – That's My People","Ärsenik – Boxe avec les mots","Oxmo Puccino – L'enfant seul","Ideal J – Hardcore","Manau – La Tribu de Dana"],
+  1999:["113 – Tonton du bled","113 – Les Princes de la ville","Saïan Supa Crew – Angela","Faf Larage – Pas le temps","Bisso Na Bisso – Show ce soir"],
+  2000:["Lunatic – Le crime paie","Disiz la Peste – J'pète les plombs","113 – Jackpotes 2000"],
+  2001:["Fonky Family – Art de rue","Rohff – Qui est l'exemple ?","Sniper – Brûle","Kery James – Si c'était à refaire","Saïan Supa Crew – X Raisons"],
+  2002:["Booba – Ma définition"],
+  2003:["Diam's – DJ","Sniper – Gravé dans la roche","Mafia K'1 Fry – Pour ceux","IAM – Revoir un printemps"],
+  2004:["Booba – Destinée","Kool Shen – Un ange dans le ciel"],
+  2005:["Tandem – 93 Hardcore"],
+  2006:["Diam's – La boulette","Diam's – Jeune demoiselle","Booba – Boulbi","Fatal Bazooka – Fous ta cagoule","Sinik – Je réalise"],
+  2007:[],2008:[],
+  2009:["Diam's – Enfants du désert"],
+  2010:["Sexion d'Assaut – Désolé","Sexion d'Assaut – Wati by Night"]
+ }},
+ monde:{rap:{
+  1990:["MC Hammer – U Can't Touch This","Vanilla Ice – Ice Ice Baby","Snap! – The Power"],
+  1991:["Naughty by Nature – O.P.P.","Salt-N-Pepa – Let's Talk About Sex","DJ Jazzy Jeff & The Fresh Prince – Summertime","P.M. Dawn – Set Adrift on Memory Bliss","Cypress Hill – How I Could Just Kill a Man"],
+  1992:["Kris Kross – Jump","House of Pain – Jump Around","Arrested Development – Tennessee","Sir Mix-a-Lot – Baby Got Back"],
+  1993:["Cypress Hill – Insane in the Brain","Dr. Dre – Nuthin' but a \"G\" Thang","Snoop Doggy Dogg – What's My Name?","Onyx – Slam","Digable Planets – Rebirth of Slick","Tag Team – Whoomp! (There It Is)","Us3 – Cantaloop (Flip Fantasia)"],
+  1994:["Warren G – Regulate","Coolio – Fantastic Voyage","The Notorious B.I.G. – Juicy","Snoop Doggy Dogg – Gin and Juice","Craig Mack – Flava in Ya Ear","Da Brat – Funkdafied"],
+  1995:["Coolio – Gangsta's Paradise","Method Man – I'll Be There for You","Skee-Lo – I Wish","The Notorious B.I.G. – Big Poppa","2Pac – Dear Mama"],
+  1996:["Fugees – Killing Me Softly","Fugees – Ready or Not","2Pac – California Love","Busta Rhymes – Woo Hah!! Got You All in Check","Nas – If I Ruled the World","Bone Thugs-n-Harmony – Tha Crossroads"],
+  1997:["The Notorious B.I.G. – Hypnotize","Puff Daddy – I'll Be Missing You","The Notorious B.I.G. – Mo Money Mo Problems","Will Smith – Men in Black","Coolio – C U When U Get There","Missy Elliott – The Rain","Busta Rhymes – Put Your Hands Where My Eyes Could See"],
+  1998:["Will Smith – Gettin' Jiggy wit It","Jay-Z – Hard Knock Life","Lauryn Hill – Doo Wop (That Thing)","Wyclef Jean – Gone till November","Pras – Ghetto Supastar","Run-DMC – It's Like That","Busta Rhymes – Gimme Some More","2Pac – Changes"],
+  1999:["Eminem – My Name Is","Dr. Dre – Still D.R.E.","Will Smith – Wild Wild West","Busta Rhymes – What's It Gonna Be?!"],
+  2000:["Eminem – The Real Slim Shady","Eminem – Stan","Dr. Dre – Forgot About Dre","Jay-Z – Big Pimpin'","Nelly – Country Grammar","Outkast – Ms. Jackson"],
+  2001:["Missy Elliott – Get Ur Freak On","Ja Rule – Livin' It Up","D12 – Purple Pills","Eve – Let Me Blow Ya Mind","Jay-Z – Izzo (H.O.V.A.)"],
+  2002:["Eminem – Without Me","Eminem – Cleanin' Out My Closet","Eminem – Lose Yourself","Nelly – Hot in Herre","Nelly – Dilemma","Missy Elliott – Work It","Jay-Z – '03 Bonnie & Clyde","Ja Rule – Always on Time"],
+  2003:["50 Cent – In da Club","50 Cent – P.I.M.P.","Outkast – Hey Ya!","Black Eyed Peas – Where Is the Love?","Chingy – Right Thurr","Ludacris – Stand Up"],
+  2004:["Kanye West – Through the Wire","Jay-Z – 99 Problems","Snoop Dogg – Drop It Like It's Hot","Eminem – Just Lose It","Terror Squad – Lean Back","Twista – Slow Jamz"],
+  2005:["50 Cent – Candy Shop","The Game – How We Do","Kanye West – Gold Digger","Black Eyed Peas – My Humps","Eminem – Like Toy Soldiers","Snoop Dogg – Signs","Missy Elliott – Lose Control"],
+  2006:["Chamillionaire – Ridin'","T.I. – What You Know","Akon – Smack That","Busta Rhymes – Touch It","Lupe Fiasco – Kick, Push"],
+  2007:["Kanye West – Stronger","Timbaland – The Way I Are","Soulja Boy – Crank That","50 Cent – Ayo Technology","T-Pain – Buy U a Drank"],
+  2008:["Lil Wayne – Lollipop","Flo Rida – Low","T.I. – Whatever You Like","Kanye West – Love Lockdown","Kid Cudi – Day 'n' Nite","Lil Wayne – A Milli","T.I. – Live Your Life"],
+  2009:["Jay-Z – Empire State of Mind","Eminem – Crack a Bottle","Flo Rida – Right Round","Drake – Best I Ever Had","Black Eyed Peas – Boom Boom Pow","Kid Cudi – Pursuit of Happiness"],
+  2010:["Eminem – Love the Way You Lie","Eminem – Not Afraid","B.o.B – Airplanes","Kanye West – Power","Wiz Khalifa – Black and Yellow","Drake – Over"]
+ }}
+};
+const GENRES=[['rap','Rap'],['rnb','R&B'],['electro','Électro-house'],['pop','Pop'],['rock','Rock']];
 
 /* ---------- Deezer (JSONP, l'API ne gère pas CORS) ---------- */
 function jsonp(url){return new Promise((res,rej)=>{
@@ -235,18 +369,22 @@ function jsonp(url){return new Promise((res,rej)=>{
   s.src=url+'&output=jsonp&callback='+cb;document.head.appendChild(s);
 })}
 const cache={}; // en mémoire : les liens d'extraits Deezer expirent après ~20 min
-const BAD=/remix|edit|live|karaoke|version|mix|cover|instrumental|acoustic|remaster/i;
+const BAD=/remix|edit|live|karaoke|version|mix|cover|instrumental|acoustic|remaster|intro|tribute|medley|extended/i;
 async function resolve(line,force){
   if(!force&&cache[line]!==undefined)return cache[line];
-  const [artist,...rest]=line.split(/\s+[–-]\s+/);const title=rest.join(' - ');
-  const qs=title?[`artist:"${artist}" track:"${title}"`,`${artist} ${title}`]:[line];
+  const [base,yr]=line.split('|');const year=+yr||0;
+  const [artist,...rest]=base.split(/\s+[–-]\s+/);const title=rest.join(' - ');
+  const qs=title?[`artist:"${artist}" track:"${title}"`,`${artist} ${title}`]:[base];
+  const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+  const want=norm(artist);const okArtist=t=>!title||norm(t.artist.name).includes(want.slice(0,6))||want.includes(norm(t.artist.name));
+  const rankC=c=>c.filter(t=>t.preview&&okArtist(t)).sort((x,y)=>(BAD.test(x.title)?1:0)-(BAD.test(y.title)?1:0)||y.rank-x.rank)[0];
   let hit=null;
   for(const q of qs){
-    try{const d=await jsonp('https://api.deezer.com/search?limit=10&q='+encodeURIComponent(q));const c=(d.data||[]).filter(t=>t.preview);c.sort((x,y)=>(BAD.test(x.title)?1:0)-(BAD.test(y.title)?1:0)||y.rank-x.rank);hit=c[0];}catch(e){}
-    if(hit)break;
+    try{const d=await jsonp('https://api.deezer.com/search?limit=15&q='+encodeURIComponent(q));const h=rankC(d.data||[]);if(h&&(!hit||(BAD.test(hit.title)&&!BAD.test(h.title))))hit=h;}catch(e){}
+    if(hit&&!BAD.test(hit.title))break;
   }
-  const r=hit?{key:line,title:hit.title_short||hit.title,artist:hit.artist.name,cover:hit.album.cover_xl||hit.album.cover_big,preview:hit.preview,link:hit.link,at:Date.now()}
-            :{key:line,title:title||line,artist:title?artist:'',cover:'',preview:'',link:''};
+  const r=hit?{key:line,title:hit.title_short||hit.title,artist:hit.artist.name,cover:hit.album.cover_xl||hit.album.cover_big,preview:hit.preview,link:hit.link,at:Date.now(),year}
+            :{key:line,title:title||base,artist:title?artist:'',cover:'',preview:'',link:'',year};
   cache[line]=r;return r;
 }
 async function resolveAll(lines,msgEl){
@@ -255,6 +393,18 @@ async function resolveAll(lines,msgEl){
   async function worker(){while(queue.length){const i=queue.shift();out[i]=await resolve(lines[i]);done++;msgEl.textContent=`Chargement des morceaux… ${done} sur ${lines.length}`}}
   await Promise.all([worker(),worker(),worker(),worker()]);
   msgEl.textContent='';return out;
+}
+
+async function pickFound(all,n,msgEl){
+  const order=shuffle(all);const found=[],miss=[];let i=0;
+  while(found.length<n&&i<order.length){
+    const batch=order.slice(i,i+Math.max(4,n-found.length));i+=batch.length;
+    const res=await Promise.all(batch.map(resolve));
+    res.forEach(r=>(r.preview?found:miss).push(r));
+    msgEl.textContent=`Chargement des morceaux… ${Math.min(found.length,n)} sur ${n}`;
+  }
+  msgEl.textContent='';
+  return found.concat(miss).slice(0,n);
 }
 
 /* ---------- Lecture ---------- */
@@ -279,20 +429,21 @@ const col=i=>COLORS[i%COLORS.length];
 function renderPlayers(){
   $('#plist').innerHTML=players.map((p,i)=>`<span class="chip"><span class="dot" style="background:${col(i)}"></span>${esc(p)}<button data-rm="${i}" aria-label="Retirer ${esc(p)}" ${players.length<2?'disabled':''}>✕</button></span>`).join('');
   store.set('mel-players',players);
-  $('#o-who').textContent=players.length>1?`${players.length} joueurs : ${players.join(', ')}. Chacun joue 4 manches, à tour de rôle.`:`Mode solo : 10 manches. Ajoutez des joueurs sur l'accueil pour jouer à plusieurs.`;
+  const who=players.length>1?`${players.length} joueurs : ${players.join(', ')}. Chacun joue 4 manches, à tour de rôle.`:`Mode solo : 10 manches. Ajoutez des joueurs sur l'accueil pour jouer à plusieurs.`;
+  $('#o-who').textContent=who;$('#a-who').textContent=who;
 }
 $('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;players.splice(+b.dataset.rm,1);renderPlayers()});
 $('#padd').addEventListener('submit',e=>{e.preventDefault();const v=$('#pname').value.trim();if(!v||players.length>=6)return;if(players.length===1&&players[0]==='Joueur 1')players=[];players.push(v);$('#pname').value='';renderPlayers()});
 
 /* ---------- Navigation ---------- */
 function route(){
-  const h=(location.hash||'#accueil').slice(1);const v=['accueil','tournoi','blindtest'].includes(h)?h:'accueil';
+  const h=(location.hash||'#accueil').slice(1);const v=['accueil','tournoi','blindtest','annee','frise'].includes(h)?h:'accueil';
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
   stopAudio();window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-$('#go-t').onclick=()=>location.hash='tournoi';$('#go-o').onclick=()=>location.hash='blindtest';
+$('#go-t').onclick=()=>location.hash='tournoi';$('#go-o').onclick=()=>location.hash='blindtest';$('#go-a').onclick=()=>location.hash='annee';
 
 /* ---------- Tournoi ---------- */
 const T_THEMES=[...THEMES,MIX,{id:'perso',l:'Ma liste',items:[]}];
@@ -307,9 +458,9 @@ $('#t-start').onclick=async()=>{
   if(theme==='perso'){
     lines=$('#t-list').value.split('\n').map(s=>s.trim()).filter(Boolean);store.set('mel-list',$('#t-list').value);
     if(![4,8,16].includes(lines.length)){$('#t-msg').textContent=`Vous avez ${lines.length} morceau(x). Il en faut exactement 4, 8 ou 16.`;return}
-  } else lines=shuffle(th.items).slice(0,size);
+  }
   $('#t-start').disabled=true;
-  const items=shuffle(await resolveAll(lines,$('#t-msg')));
+  const items=shuffle(theme==='perso'?await resolveAll(lines,$('#t-msg')):await pickFound(th.items,size,$('#t-msg')));
   $('#t-start').disabled=false;
   const missing=items.filter(t=>!t.preview).length;
   T={rounds:[items],ri:0,mi:0,votes:{},done:false,lock:false};
@@ -382,9 +533,8 @@ $('#o-themes').addEventListener('change',e=>oTheme=e.target.value);
 $('#o-durs').addEventListener('change',e=>dur=+e.target.value);
 $('#o-start').onclick=async()=>{
   const th=O_THEMES.find(t=>t.id===oTheme);const per=players.length>1?4:10;const n=per*players.length;
-  const pool=shuffle(th.items).slice(0,Math.min(th.items.length,n+6));
   $('#o-start').disabled=true;
-  const tracks=(await resolveAll(pool,$('#o-msg'))).filter(t=>t.preview);
+  const tracks=(await pickFound(th.items,Math.min(th.items.length,n+6),$('#o-msg'))).filter(t=>t.preview);
   $('#o-start').disabled=false;
   if(tracks.length<4){$('#o-msg').textContent="Impossible de charger les extraits depuis Deezer. Vérifiez votre connexion et réessayez.";return}
   let order=[];while(order.length<n)order=order.concat(shuffle(tracks));
@@ -439,6 +589,141 @@ function endO(){
   $('#o-end').classList.remove('hide');
   $('#o-again').onclick=()=>{$('#o-end').classList.add('hide');$('#o-setup').classList.remove('hide')};
 }
+
+/* ---------- Quelle année ? ---------- */
+const A_THEMES=[MIX,...THEMES];let aTheme='mix',A=null;
+$('#a-themes').innerHTML=A_THEMES.map(t=>`<label><input type="radio" name="ath" value="${t.id}" ${t.id===aTheme?'checked':''}>${t.l}</label>`).join('');
+$('#a-themes').addEventListener('change',e=>aTheme=e.target.value);
+const yearPts=d=>d===0?100:d===1?75:d===2?50:d===3?30:d<=5?10:0;
+const setYear=v=>{v=Math.max(1975,Math.min(2010,v));$('#a-range').value=v;$('#a-out').textContent=v};
+$('#a-range').addEventListener('input',e=>setYear(+e.target.value));
+$('#a-minus').onclick=()=>setYear(+$('#a-range').value-1);$('#a-plus').onclick=()=>setYear(+$('#a-range').value+1);
+$('#a-start').onclick=async()=>{
+  const th=A_THEMES.find(t=>t.id===aTheme);const per=players.length>1?4:10;const n=per*players.length;
+  $('#a-start').disabled=true;
+  const tracks=(await pickFound(th.items,Math.min(th.items.length,n),$('#a-msg'))).filter(t=>t.preview&&t.year);
+  $('#a-start').disabled=false;
+  if(tracks.length<2){$('#a-msg').textContent="Impossible de charger les morceaux depuis Deezer. Vérifiez votre connexion et réessayez.";return}
+  let order=[];while(order.length<n)order=order.concat(shuffle(tracks));
+  A={rounds:order.slice(0,n),i:0,scores:players.map(()=>0),answered:false};
+  $('#a-setup').classList.add('hide');$('#a-end').classList.add('hide');$('#a-play').classList.remove('hide');
+  $('#a-best').textContent=players.length===1?`Record solo : ${store.get('mel-best-annee',0)} points`:'';
+  roundA();
+};
+$('#a-quit').onclick=()=>{stopAudio();A=null;$('#a-play').classList.add('hide');$('#a-setup').classList.remove('hide')};
+function boardA(){
+  const rows=players.map((p,i)=>({p,i,s:A.scores[i]})).sort((a,b)=>b.s-a.s);
+  $('#a-board').innerHTML=rows.map(r=>`<li><span class="dot" style="background:${col(r.i)}"></span>${esc(r.p)}<b>${r.s}</b></li>`).join('');
+}
+function roundA(){
+  stopAudio();A.answered=false;
+  const m=A.rounds[A.i];const pi=A.i%players.length;
+  $('#a-turn').innerHTML=`${players.length>1?`<span class="dot" style="background:${col(pi)}"></span>${esc(players[pi])} · `:''}Manche ${A.i+1} sur ${A.rounds.length}`;
+  $('#a-prog').style.width=(A.i/A.rounds.length*100)+'%';
+  $('#a-track').innerHTML=`${m.cover?`<img src="${esc(m.cover)}" alt="">`:''}<div><b style="font-size:20px">${esc(m.title)}</b><br>${esc(m.artist)}</div>`;
+  setYear(1992);$('#a-ok').disabled=false;$('#a-fb').textContent='En quelle année ce morceau est-il sorti ?';
+  $('#a-next').classList.add('hide');boardA();
+}
+$('#a-listen').onclick=()=>{if(A)playT(A.rounds[A.i])};
+$('#a-ok').onclick=()=>{
+  if(!A||A.answered)return;A.answered=true;
+  const m=A.rounds[A.i];const pi=A.i%players.length;const g=+$('#a-range').value;const d=Math.abs(g-m.year);const pts=yearPts(d);
+  A.scores[pi]+=pts;$('#a-ok').disabled=true;
+  $('#a-fb').innerHTML=`${d===0?'Pile la bonne année !':d<=2?'Très proche !':d<=5?'Pas loin…':'Raté !'} C'était en <span style="color:var(--sun)">${m.year}</span>. +${pts} points ${dzLink(m)}`;
+  boardA();$('#a-next').textContent=A.i+1<A.rounds.length?'Manche suivante':'Voir les résultats';$('#a-next').classList.remove('hide');$('#a-next').focus();
+};
+$('#a-next').onclick=()=>{A.i++;if(A.i<A.rounds.length)return roundA();endA()};
+function endA(){
+  stopAudio();$('#a-play').classList.add('hide');
+  const rows=players.map((p,i)=>({p,i,s:A.scores[i]})).sort((a,b)=>b.s-a.s);const max=A.rounds.length/players.length*100;
+  let extra='';
+  if(players.length===1){const best=store.get('mel-best-annee',0);if(rows[0].s>best){store.set('mel-best-annee',rows[0].s);extra='<p>Nouveau record personnel !</p>'}else extra=`<p>Votre record : ${best} points.</p>`}
+  $('#a-end').innerHTML=`<div class="champ"><p>${players.length>1?'Vainqueur':'Votre score'}</p><h2>${players.length>1?'🏆 '+esc(rows[0].p)+' · ':''}${rows[0].s} / ${max}</h2>${extra}
+  ${players.length>1?`<ol style="list-style:none;padding:0;margin:10px 0">${rows.map((r,k)=>`<li>${k+1}. ${esc(r.p)} : ${r.s} pts</li>`).join('')}</ol>`:''}
+  <button style="background:#fff;color:#1a1423" id="a-again">Rejouer</button></div>`;
+  $('#a-end').classList.remove('hide');
+  $('#a-again').onclick=()=>{$('#a-end').classList.add('hide');$('#a-setup').classList.remove('hide')};
+}
+
+/* ---------- Ma frise 1990–2010 ---------- */
+const YEARS=Array.from({length:21},(_,i)=>1990+i);
+let F=null;
+$('#f-genre').innerHTML=GENRES.map(([id,l],i)=>`<label><input type="radio" name="fg" value="${id}" ${i===0?'checked':''}>${l}</label>`).join('');
+function genreAvail(){const sc=document.querySelector('[name=fs]:checked').value;document.querySelectorAll('[name=fg]').forEach(r=>{const ok=!!(FRISE[sc]&&FRISE[sc][r.value]);r.disabled=!ok;r.parentNode.style.opacity=ok?1:.45;r.parentNode.title=ok?'':'Bientôt disponible';if(!ok&&r.checked){r.checked=false;document.querySelector('[name=fg]:not(:disabled)').checked=true}})}
+$('#f-scope').addEventListener('change',genreAvail);genreAvail();
+GENRES.forEach(([id,l])=>{const lab=document.querySelector(`[name=fg][value="${id}"]`).parentNode;if(!FRISE.fr[id]&&!FRISE.monde[id])lab.insertAdjacentHTML('beforeend',' <small>(bientôt)</small>')});
+$('#f-go').onclick=()=>{
+  const sc=document.querySelector('[name=fs]:checked').value,g=document.querySelector('[name=fg]:checked').value;
+  F={sc,g,data:FRISE[sc][g],i:0,picks:{}};
+  $('#f-ctx').textContent=`${sc==='fr'?'Français':'Monde'} · ${GENRES.find(x=>x[0]===g)[1]}`;
+  $('#f-step1').classList.add('hide');$('#f-end').classList.add('hide');$('#f-play').classList.remove('hide');
+  roundF();
+};
+$('#f-quit').onclick=$('#f-again').onclick=()=>{stopAudio();F=null;$('#f-play').classList.add('hide');$('#f-end').classList.add('hide');$('#f-step1').classList.remove('hide')};
+const fcard=(t,k)=>`<div class="fcard ${F.picks[YEARS[F.i]]&&F.picks[YEARS[F.i]].link===t.link&&t.link?'sel':''}" data-k="${k}" role="button" tabindex="0">${coverImg(t)}<b>${esc(t.title)}</b><small>${esc(t.artist)}</small><div class="row2">${t.preview?`<button class="alt" data-p="${k}" aria-label="Écouter ${esc(t.title)}">▶</button>`:''}<button class="red" data-c="${k}">Je garde</button></div></div>`;
+let fList={};
+async function roundF(){
+  stopAudio();const y=YEARS[F.i];
+  $('#f-year').textContent=y;$('#f-count').textContent=`${F.i+1} / 21`;$('#f-prog').style.width=(F.i/21*100)+'%';
+  $('#f-prev').disabled=F.i===0;$('#f-res').innerHTML='';$('#f-q').value='';
+  const lines=F.data[y]||[];$('#f-cands').innerHTML='';
+  if(!lines.length){$('#f-msg').textContent="Pas de sélection pour cette année : cherchez votre titre ci-dessous, ou passez.";return}
+  const res=await resolveAll(lines,$('#f-msg'));if(YEARS[F.i]!==y)return;
+  fList.c=res.filter(t=>t.preview);
+  $('#f-msg').textContent=fList.c.length<4?"Sélection courte cette année : la recherche ci-dessous permet d'en trouver d'autres.":'';
+  $('#f-cands').innerHTML=fList.c.map((t,k)=>fcard(t,'c'+k)).join('');
+  const ny=YEARS[F.i+1];if(ny&&F.data[ny])F.data[ny].forEach(l=>resolve(l));
+}
+function pickF(t){F.picks[YEARS[F.i]]=t;stopAudio();nextF()}
+function nextF(){F.i++;if(F.i<21)roundF();else endF()}
+function itemFromKey(k){return (k[0]==='c'?fList.c:fList.r)[+k.slice(1)]}
+for(const id of ['#f-cands','#f-res'])$(id).addEventListener('click',e=>{
+  const p=e.target.closest('[data-p]');if(p){playT(itemFromKey(p.dataset.p));return}
+  const c=e.target.closest('[data-c]')||e.target.closest('.fcard');if(c&&!e.target.closest('[data-p]'))pickF(itemFromKey(c.dataset.c||c.dataset.k));
+});
+$('#f-prev').onclick=()=>{if(F.i>0){F.i--;roundF()}};
+$('#f-skip').onclick=()=>{delete F.picks[YEARS[F.i]];nextF()};
+$('#f-search').addEventListener('submit',async e=>{
+  e.preventDefault();const q=$('#f-q').value.trim();if(!q)return;$('#f-res').innerHTML='<p class="note">Recherche…</p>';
+  try{const d=await jsonp('https://api.deezer.com/search?limit=8&q='+encodeURIComponent(q));
+    fList.r=(d.data||[]).filter(t=>t.preview).map(h=>({key:'s'+h.id,title:h.title_short||h.title,artist:h.artist.name,cover:h.album.cover_xl||h.album.cover_big,preview:h.preview,link:h.link,at:Date.now()}));
+    $('#f-res').innerHTML=fList.r.length?fList.r.map((t,k)=>fcard(t,'r'+k)).join(''):'<p class="note">Aucun résultat.</p>';
+  }catch(err){$('#f-res').innerHTML='<p class="note">La recherche a échoué. Réessayez.</p>'}
+});
+function endF(){
+  $('#f-play').classList.add('hide');$('#f-end').classList.remove('hide');$('#f-expmsg').textContent='';
+  $('#f-endctx').textContent=`${F.sc==='fr'?'Français':'Monde'} · ${GENRES.find(x=>x[0]===F.g)[1]} · ${Object.keys(F.picks).length} titres`;
+  $('#f-tl').innerHTML=YEARS.filter(y=>F.picks[y]).map(y=>{const t=F.picks[y];return `<li><span class="y">${y}</span>${t.cover?`<img src="${esc(t.cover)}" alt="">`:'<span class="ph"></span>'}<span class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span></li>`}).join('');
+  try{const all=store.get('mel-frises',[]);all.unshift({d:new Date().toLocaleDateString('fr-FR'),sc:F.sc,g:F.g,p:YEARS.filter(y=>F.picks[y]).map(y=>[y,F.picks[y].artist,F.picks[y].title])});store.set('mel-frises',all.slice(0,10))}catch(e){}
+}
+const friseText=()=>`Ma frise 1990–2010 · ${F.sc==='fr'?'Français':'Monde'} · ${GENRES.find(x=>x[0]===F.g)[1]}\n`+YEARS.filter(y=>F.picks[y]).map(y=>`${y} : ${F.picks[y].artist} – ${F.picks[y].title}`).join('\n')+`\n\nFaite sur ${location.origin+location.pathname}`;
+$('#f-copy').onclick=async()=>{try{await navigator.clipboard.writeText(friseText());$('#f-expmsg').textContent='Liste copiée : collez-la où vous voulez.'}catch(e){$('#f-expmsg').textContent="Copie impossible dans ce navigateur."}};
+const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+async function drawFrise(withImg){
+  const ys=YEARS.filter(y=>F.picks[y]);const W=1080,row=96,top=230,H=top+ys.length*row+90;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#1a1423';x.fillRect(0,0,W,H);x.fillStyle='#ff4d2e';x.fillRect(0,0,W,190);
+  x.fillStyle='#fff';x.font='800 64px Rubik, sans-serif';x.fillText('Ma frise 1990–2010',60,105);
+  x.font='500 32px Rubik, sans-serif';x.fillText(`${F.sc==='fr'?'Français':'Monde'} · ${GENRES.find(g=>g[0]===F.g)[1]}`,60,155);
+  x.fillStyle='#ff4d2e';x.fillRect(196,top-10,6,ys.length*row);
+  const imgs=withImg?await Promise.all(ys.map(y=>loadImg(F.picks[y].cover))):[];
+  ys.forEach((y,k)=>{const t=F.picks[y],Y=top+k*row;
+    x.fillStyle='#ffc83d';x.font='800 40px Rubik, sans-serif';x.fillText(y,60,Y+50);
+    x.fillStyle='#ff4d2e';x.beginPath();x.arc(199,Y+36,11,0,7);x.fill();
+    if(imgs[k])x.drawImage(imgs[k],232,Y,72,72);else{x.fillStyle='#2c2337';x.fillRect(232,Y,72,72)}
+    x.fillStyle='#fff';x.font='700 30px Rubik, sans-serif';x.fillText(t.title.slice(0,42),326,Y+32);
+    x.fillStyle='#b9aec4';x.font='400 24px Rubik, sans-serif';x.fillText(t.artist.slice(0,50),326,Y+64)});
+  x.fillStyle='#b9aec4';x.font='400 22px Rubik, sans-serif';x.fillText('Faite sur Mélodrome · '+location.host+location.pathname,60,H-40);
+  return c;
+}
+$('#f-png').onclick=async()=>{
+  $('#f-expmsg').textContent="Préparation de l'image…";
+  let c=await drawFrise(true),blob=null;
+  try{blob=await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){blob=null}
+  if(!blob){c=await drawFrise(false);blob=await new Promise(r=>c.toBlob(r,'image/png'))}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ma-frise-1990-2010.png';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('#f-expmsg').textContent='Image téléchargée.';
+};
 
 renderPlayers();route();
 }
