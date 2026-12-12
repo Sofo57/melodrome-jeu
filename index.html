@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mélodrome</title>
+<meta name="description" content="Jeux musicaux des années 80, 90 et 2000 : tournois de tubes et blind test, seul ou entre amis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#120e17);--ink:light-dark(#1a1423,#f4eff7);--soft:light-dark(#f5f1f7,#1f1827);
+--red:#ff4d2e;--deep:light-dark(#1a1423,#0b0810);--sky:#36c5f0;--sun:#ffc83d;--line:light-dark(#e3dce8,#352b40);--mute:light-dark(#5d5468,#b9aec4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px}
+.logo{font-weight:800;font-size:22px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500}
+nav a[aria-current]{background:var(--red)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:44px}
+.hero p{font-size:18px;max-width:34em}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero svg{width:100%;height:auto;max-height:320px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;background:var(--deep);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+button.alt{background:var(--soft);color:var(--ink);border:2px solid var(--line)}
+button.red{background:var(--red);color:#fff}
+.hero button{background:#fff;color:#1a1423}
+button:disabled{opacity:.45;cursor:default}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;padding-block:36px}
+.card{background:var(--soft);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card svg{height:110px}
+.card p{margin:0;color:var(--mute)}
+.card .btn{align-self:flex-start;margin-top:auto}
+section.band{background:var(--deep);color:#fff;padding-block:36px}
+section.band p{color:#d9cfe2}
+.players{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff1;border:2px solid #fff3;border-radius:999px;padding:6px 6px 6px 14px;font-weight:500}
+.chip button{min-height:32px;padding:4px 10px;background:#fff2}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+form.row{display:flex;gap:8px;flex-wrap:wrap}
+input,textarea{font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+textarea{width:100%;min-height:200px;border-radius:16px}
+.view{display:none}.view.on{display:block}
+.stage{padding-block:30px}
+.note{font-size:14px;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.opts label{display:flex;align-items:center;gap:8px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;min-height:44px}
+.opts label:has(input:checked){border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.load{font-weight:700;min-height:1.5em}
+.match{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:stretch;margin:18px 0}
+@media(max-width:620px){.match{grid-template-columns:minmax(0,1fr)}.vs{justify-self:center}}
+.side{background:var(--soft);border:3px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;transition:border-color .2s,transform .2s}
+.side.win{border-color:var(--red);transform:scale(1.02)}
+.side.lose{opacity:.45}
+.cover{width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover;background:var(--line)}
+.side .cover{max-width:260px}
+.side h3{font-size:clamp(20px,2.6vw,28px);overflow-wrap:anywhere;margin:0}
+.side .art{color:var(--mute);font-weight:500;margin-top:-6px}
+.side .votes{display:flex;gap:6px;flex-wrap:wrap;min-height:14px}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dz{font-size:13px;color:var(--mute)}
+.vs{align-self:center;font-weight:800;font-size:28px;color:var(--red)}
+.turn{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.bracket{display:flex;gap:14px;overflow-x:auto;padding:10px 0 16px}
+.round{flex:1 0 180px;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.round h4{margin:0;font-size:13px;color:var(--mute);font-weight:500}
+.pair{border-left:3px solid var(--line);padding-left:8px;display:flex;flex-direction:column;gap:3px}
+.pair.cur{border-color:var(--red)}
+.slot{font-size:14px;background:var(--soft);border-radius:8px;padding:5px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.w{font-weight:700;background:color-mix(in srgb,var(--red) 18%,var(--soft))}
+.slot.l{opacity:.45;text-decoration:line-through}
+.champ{background:var(--red);color:#fff;border-radius:26px;padding:30px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.champ h2{font-size:clamp(28px,5vw,46px)}
+.champ .cover{max-width:240px}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px}
+@media(max-width:800px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.player{background:var(--deep);color:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.eq{display:flex;gap:6px;align-items:flex-end;height:70px}
+.eq i{width:12px;background:var(--red);border-radius:6px;height:12px;transition:height .12s}
+.reveal{display:flex;gap:14px;align-items:center}
+.reveal img{width:110px;height:110px;border-radius:12px;object-fit:cover}
+.reveal a{color:#d9cfe2;font-size:13px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;width:100%}
+.choices button{background:#fff1;border:2px solid #fff3;justify-content:flex-start;text-align:left;border-radius:16px;padding:14px 18px;flex-direction:column;align-items:flex-start;gap:2px}
+.choices button small{font-weight:400;opacity:.8}
+.choices button.ok{background:#1fa463;border-color:#1fa463}
+.choices button.ko{background:var(--red);border-color:var(--red)}
+.board{background:var(--soft);border-radius:22px;padding:20px}
+.board ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.board li{display:flex;align-items:center;gap:10px;font-weight:500}
+.board li b{margin-left:auto;font-size:20px}
+.bar{height:8px;background:#fff2;border-radius:6px;overflow:hidden;width:100%}
+.bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+.hide{display:none!important}
+footer{background:var(--deep);color:#b9aec4;font-size:14px;padding-block:24px}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#accueil"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#ff4d2e"/><circle cx="15" cy="15" r="5" fill="#1a1423"/><circle cx="15" cy="15" r="1.6" fill="#fff"/></svg>Mélodrome</a>
+  <nav><a href="#accueil">Accueil</a><a href="#tournoi">Tournoi</a><a href="#blindtest">Blind test</a></nav>
+</div></header>
+
+<main>
+<div class="view" id="v-accueil">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Les tubes de votre jeunesse, en jeu</h1>
+      <p>Années 80, 90, 2000, rap français, slows de boum : faites s'affronter les morceaux qui ont marqué votre vie, ou prouvez que vous les reconnaissez en trois notes. Seul ou entre amis, sur le même écran.</p>
+      <div class="opts"><button id="go-t">Lancer un tournoi</button><button id="go-o">Jouer au blind test</button></div>
+    </div>
+    <svg viewBox="0 0 400 260" aria-hidden="true">
+      <rect x="20" y="30" width="360" height="210" rx="22" fill="#1a1423"/>
+      <rect x="44" y="52" width="312" height="70" rx="10" fill="#ffc83d"/>
+      <text x="62" y="96" font-family="Rubik,sans-serif" font-weight="800" font-size="26" fill="#1a1423">BEST OF 80·90·2000</text>
+      <rect x="90" y="140" width="220" height="64" rx="32" fill="#2c2337"/>
+      <circle cx="132" cy="172" r="24" fill="#fff"/><circle cx="268" cy="172" r="24" fill="#fff"/>
+      <circle cx="132" cy="172" r="9" fill="#1a1423"/><circle cx="268" cy="172" r="9" fill="#1a1423"/>
+      <rect x="166" y="160" width="68" height="24" rx="4" fill="#36c5f0"/>
+      <path d="M60 240l20-26h240l20 26z" fill="#2c2337"/>
+    </svg>
+  </div></div>
+
+  <div class="wrap games">
+    <div class="card">
+      <svg viewBox="0 0 200 110" aria-hidden="true"><g stroke="#ff4d2e" stroke-width="6" fill="none" stroke-linecap="round"><path d="M20 15h50v30h50"/><path d="M20 75h50v-30"/><path d="M120 45v40h60"/><path d="M20 105h50v-20h50"/></g><circle cx="180" cy="85" r="12" fill="#36c5f0"/></svg>
+      <h2>Tournoi</h2>
+      <p>4, 8 ou 16 tubes, des duels avec pochette et extrait, et un seul gagnant. Prenez un thème prêt à jouer ou tapez votre propre liste. À plusieurs, chacun vote à son tour.</p>
+      <a class="btn" href="#tournoi">Créer un tournoi</a>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 110" aria-hidden="true"><g fill="#ff4d2e"><rect x="20" y="55" width="16" height="50" rx="8"/><rect x="46" y="25" width="16" height="80" rx="8"/><rect x="72" y="65" width="16" height="40" rx="8"/><rect x="98" y="15" width="16" height="90" rx="8"/><rect x="124" y="45" width="16" height="60" rx="8"/></g><path d="M160 25v54a12 12 0 1 1-6-10V35l30-8v40a12 12 0 1 1-6-10V25z" fill="#36c5f0"/></svg>
+      <h2>Blind test</h2>
+      <p>Un extrait se lance, quatre réponses s'affichent. Trouvez le bon tube le plus vite possible. Réglez la difficulté avec la durée de l'extrait.</p>
+      <a class="btn" href="#blindtest">Jouer</a>
+    </div>
+  </div>
+
+  <section class="band"><div class="wrap">
+    <h2>Qui joue ?</h2>
+    <p>Ajoutez un prénom par joueur (jusqu'à 6). Avec un seul joueur, les jeux passent en mode solo.</p>
+    <div class="players" id="plist"></div>
+    <form class="row" id="padd"><input id="pname" maxlength="16" placeholder="Prénom" aria-label="Prénom du joueur"><button class="red">Ajouter</button></form>
+  </div></section>
+</div>
+
+<div class="view" id="v-tournoi"><div class="wrap stage">
+  <div id="t-setup">
+    <h1>Tournoi</h1>
+    <p>Choisissez un thème, la taille du tableau, et c'est parti.</p>
+    <div class="opts" id="t-themes"></div>
+    <div id="t-custom" class="hide">
+      <p class="note">Un morceau par ligne, au format « Artiste – Titre ». Il en faut 4, 8 ou 16. On cherche ensuite la pochette et l'extrait sur Deezer.</p>
+      <textarea id="t-list" placeholder="Michael Jackson – Billie Jean&#10;Spice Girls – Wannabe&#10;…"></textarea>
+    </div>
+    <div class="opts" id="t-sizes"></div>
+    <p class="load" id="t-msg"></p>
+    <button class="red" id="t-start">Commencer le tournoi</button>
+  </div>
+  <div id="t-play" class="hide">
+    <div class="row2" style="justify-content:space-between">
+      <h2 id="t-round"></h2><button class="alt" id="t-quit">Nouveau tournoi</button>
+    </div>
+    <div class="turn" id="t-turn"></div>
+    <div class="match" id="t-match"></div>
+    <div id="t-champ"></div>
+    <h3 style="margin-top:24px">Tableau</h3>
+    <div class="bracket" id="t-bracket"></div>
+  </div>
+</div></div>
+
+<div class="view" id="v-blindtest"><div class="wrap stage">
+  <div id="o-setup">
+    <h1>Blind test</h1>
+    <p>Appuyez sur « Écouter », puis trouvez le morceau. Plus vous répondez vite, plus vous marquez (jusqu'à 100 points par manche).</p>
+    <h3>Thème</h3><div class="opts" id="o-themes"></div>
+    <h3>Durée de l'extrait</h3><div class="opts" id="o-durs"></div>
+    <p id="o-who"></p>
+    <p class="load" id="o-msg"></p>
+    <button class="red" id="o-start">Commencer</button>
+  </div>
+  <div id="o-play" class="quiz hide">
+    <div class="player">
+      <div class="turn" id="o-turn"></div>
+      <div class="bar"><i id="o-prog"></i></div>
+      <div class="eq" id="o-eq"></div>
+      <button class="red" id="o-listen">▶ Écouter</button>
+      <div class="choices" id="o-choices"></div>
+      <div id="o-fb" style="font-weight:700;min-height:1.5em"></div>
+      <div id="o-reveal" class="reveal"></div>
+      <button id="o-next" class="hide" style="background:#fff;color:#1a1423">Manche suivante</button>
+    </div>
+    <div class="board"><h3>Scores</h3><ol id="o-board"></ol><p class="note" id="o-best"></p><button class="alt" id="o-quit" style="margin-top:12px">Arrêter la partie</button></div>
+  </div>
+  <div id="o-end" class="hide"></div>
+</div></div>
+</main>
+
+<audio id="aud" preload="none"></audio>
+<footer><div class="wrap">Mélodrome · site loisir non commercial. Extraits de 30 secondes et pochettes fournis par <a href="https://www.deezer.com" rel="noopener">Deezer</a>. Les droits des morceaux appartiennent à leurs auteurs et éditeurs.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLORS=['#ff4d2e','#36c5f0','#ffc83d','#1fa463','#c86bfa','#ff8fb1'];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Thèmes ---------- */
+const THEMES=[
+ {id:'80',l:'Années 80',items:["Michael Jackson – Billie Jean","a-ha – Take On Me","Queen – Another One Bites the Dust","Madonna – Like a Virgin","Cyndi Lauper – Girls Just Want to Have Fun","Europe – The Final Countdown","Indochine – L'aventurier","Daniel Balavoine – L'Aziza","Jean-Jacques Goldman – Quand la musique est bonne","Desireless – Voyage voyage","Wham! – Wake Me Up Before You Go-Go","Rick Astley – Never Gonna Give You Up","Whitney Houston – I Wanna Dance with Somebody","Bon Jovi – Livin' on a Prayer","Gold – Capitaine abandonné","Toto – Africa","Étienne Daho – Week-end à Rome","Kim Wilde – Kids in America"]},
+ {id:'90',l:'Années 90',items:["Nirvana – Smells Like Teen Spirit","Spice Girls – Wannabe","Backstreet Boys – I Want It That Way","Britney Spears – ...Baby One More Time","Céline Dion – My Heart Will Go On","2Be3 – Partir un jour","Haddaway – What Is Love","Dr. Alban – It's My Life","Ace of Base – All That She Wants","Coolio – Gangsta's Paradise","Oasis – Wonderwall","Mylène Farmer – Désenchantée","Khaled – Aïcha","Los del Rio – Macarena","Eiffel 65 – Blue (Da Ba Dee)","Daft Punk – Around the World","Lou Bega – Mambo No. 5","Alanis Morissette – Ironic"]},
+ {id:'2000',l:'Années 2000',items:["Daft Punk – One More Time","Eminem – Without Me","Beyoncé – Crazy in Love","Shakira – Hips Don't Lie","Kylie Minogue – Can't Get You Out of My Head","Outkast – Hey Ya!","Las Ketchup – Aserejé","Diam's – La boulette","Corneille – Parce qu'on vient de loin","Amy Winehouse – Rehab","Rihanna – Umbrella","Lady Gaga – Poker Face","Black Eyed Peas – I Gotta Feeling","Kyo – Le chemin","Mika – Relax, Take It Easy","Alizée – Moi... Lolita","Usher – Yeah!","Nelly Furtado – Promiscuous"]},
+ {id:'rap',l:'Rap FR 90–2000',items:["IAM – Je danse le Mia","Suprême NTM – La fièvre","MC Solaar – Bouge de là","Doc Gynéco – Né ici","Fonky Family – Art de rue","Ärsenik – Boxe avec les mots","113 – Tonton du bled","Booba – Ma définition","Diam's – DJ","Passi – Je zappe et je mate","Oxmo Puccino – L'enfant seul","Saïan Supa Crew – Angela","Sniper – Gravé dans la roche","Rohff – Qui est l'exemple ?","Lunatic – Le crime paie","Tandem – 93 Hardcore"]},
+ {id:'slow',l:'Slows de boum',items:["Bryan Adams – (Everything I Do) I Do It for You","Scorpions – Still Loving You","Whitney Houston – I Will Always Love You","Richard Sanderson – Reality","Cutting Crew – (I Just) Died in Your Arms","Roxette – It Must Have Been Love","Aerosmith – I Don't Want to Miss a Thing","Boyz II Men – End of the Road","Francis Cabrel – Je l'aime à mourir","Berlin – Take My Breath Away","Céline Dion – Pour que tu m'aimes encore","K-Ci & JoJo – All My Life","Spandau Ballet – True","Phil Collins – Against All Odds","Lionel Richie – Hello","Guns N' Roses – November Rain"]}
+];
+const MIX={id:'mix',l:'Grand mix 1975–2000',items:THEMES.flatMap(t=>t.items)};
+
+/* ---------- Deezer (JSONP, l'API ne gère pas CORS) ---------- */
+function jsonp(url){return new Promise((res,rej)=>{
+  const cb='dz'+Math.random().toString(36).slice(2);const s=document.createElement('script');
+  const clean=()=>{clearTimeout(to);delete window[cb];s.remove()};
+  const to=setTimeout(()=>{clean();rej(new Error('timeout'))},9000);
+  window[cb]=d=>{clean();res(d)};s.onerror=()=>{clean();rej(new Error('réseau'))};
+  s.src=url+'&output=jsonp&callback='+cb;document.head.appendChild(s);
+})}
+const cache={}; // en mémoire : les liens d'extraits Deezer expirent après ~20 min
+const BAD=/remix|edit|live|karaoke|version|mix|cover|instrumental|acoustic|remaster/i;
+async function resolve(line,force){
+  if(!force&&cache[line]!==undefined)return cache[line];
+  const [artist,...rest]=line.split(/\s+[–-]\s+/);const title=rest.join(' - ');
+  const qs=title?[`artist:"${artist}" track:"${title}"`,`${artist} ${title}`]:[line];
+  let hit=null;
+  for(const q of qs){
+    try{const d=await jsonp('https://api.deezer.com/search?limit=10&q='+encodeURIComponent(q));const c=(d.data||[]).filter(t=>t.preview);c.sort((x,y)=>(BAD.test(x.title)?1:0)-(BAD.test(y.title)?1:0)||y.rank-x.rank);hit=c[0];}catch(e){}
+    if(hit)break;
+  }
+  const r=hit?{key:line,title:hit.title_short||hit.title,artist:hit.artist.name,cover:hit.album.cover_xl||hit.album.cover_big,preview:hit.preview,link:hit.link,at:Date.now()}
+            :{key:line,title:title||line,artist:title?artist:'',cover:'',preview:'',link:''};
+  cache[line]=r;return r;
+}
+async function resolveAll(lines,msgEl){
+  const out=[];let done=0;
+  const queue=lines.map((l,i)=>i);
+  async function worker(){while(queue.length){const i=queue.shift();out[i]=await resolve(lines[i]);done++;msgEl.textContent=`Chargement des morceaux… ${done} sur ${lines.length}`}}
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  msgEl.textContent='';return out;
+}
+
+/* ---------- Lecture ---------- */
+const aud=$('#aud');let eqTimer=null,stopTimer=null;
+function stopAudio(){aud.pause();clearInterval(eqTimer);clearTimeout(stopTimer);document.querySelectorAll('#o-eq i').forEach(i=>i.style.height='12px')}
+function play(url,secs){
+  stopAudio();if(!url)return;
+  aud.src=url;aud.currentTime=0;aud.play().catch(()=>{});
+  const bars=document.querySelectorAll('#o-eq i');
+  eqTimer=setInterval(()=>bars.forEach(i=>i.style.height=(12+Math.random()*58)+'px'),120);
+  if(secs)stopTimer=setTimeout(stopAudio,secs*1000);
+}
+aud.addEventListener('ended',()=>{clearInterval(eqTimer)});
+async function playT(t,secs){if(t.at&&Date.now()-t.at>15*60e3){const f=await resolve(t.key,true);t.preview=f.preview;t.at=f.at}play(t.preview,secs)}
+const coverImg=(t,cls='cover')=>t.cover?`<img class="${cls}" src="${esc(t.cover)}" alt="Pochette : ${esc(t.title)}" loading="lazy">`:`<div class="${cls}"></div>`;
+const dzLink=t=>t.link?`<a class="dz" href="${esc(t.link)}" target="_blank" rel="noopener">Écouter sur Deezer</a>`:'';
+
+/* ---------- Joueurs ---------- */
+let players=store.get('mel-players',['Joueur 1']);
+if(!Array.isArray(players)||!players.length)players=['Joueur 1'];
+const col=i=>COLORS[i%COLORS.length];
+function renderPlayers(){
+  $('#plist').innerHTML=players.map((p,i)=>`<span class="chip"><span class="dot" style="background:${col(i)}"></span>${esc(p)}<button data-rm="${i}" aria-label="Retirer ${esc(p)}" ${players.length<2?'disabled':''}>✕</button></span>`).join('');
+  store.set('mel-players',players);
+  $('#o-who').textContent=players.length>1?`${players.length} joueurs : ${players.join(', ')}. Chacun joue 4 manches, à tour de rôle.`:`Mode solo : 10 manches. Ajoutez des joueurs sur l'accueil pour jouer à plusieurs.`;
+}
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;players.splice(+b.dataset.rm,1);renderPlayers()});
+$('#padd').addEventListener('submit',e=>{e.preventDefault();const v=$('#pname').value.trim();if(!v||players.length>=6)return;if(players.length===1&&players[0]==='Joueur 1')players=[];players.push(v);$('#pname').value='';renderPlayers()});
+
+/* ---------- Navigation ---------- */
+function route(){
+  const h=(location.hash||'#accueil').slice(1);const v=['accueil','tournoi','blindtest'].includes(h)?h:'accueil';
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  stopAudio();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+$('#go-t').onclick=()=>location.hash='tournoi';$('#go-o').onclick=()=>location.hash='blindtest';
+
+/* ---------- Tournoi ---------- */
+const T_THEMES=[...THEMES,MIX,{id:'perso',l:'Ma liste',items:[]}];
+let theme='80',size=8,T=null;
+$('#t-themes').innerHTML=T_THEMES.map(t=>`<label><input type="radio" name="th" value="${t.id}" ${t.id===theme?'checked':''}>${t.l}</label>`).join('');
+$('#t-sizes').innerHTML=[4,8,16].map(s=>`<label><input type="radio" name="sz" value="${s}" ${s===size?'checked':''}>${s} morceaux</label>`).join('');
+$('#t-themes').addEventListener('change',e=>{theme=e.target.value;$('#t-custom').classList.toggle('hide',theme!=='perso');$('#t-sizes').classList.toggle('hide',theme==='perso');$('#t-msg').textContent=''});
+$('#t-sizes').addEventListener('change',e=>size=+e.target.value);
+$('#t-list').value=store.get('mel-list','');
+$('#t-start').onclick=async()=>{
+  const th=T_THEMES.find(t=>t.id===theme);let lines;
+  if(theme==='perso'){
+    lines=$('#t-list').value.split('\n').map(s=>s.trim()).filter(Boolean);store.set('mel-list',$('#t-list').value);
+    if(![4,8,16].includes(lines.length)){$('#t-msg').textContent=`Vous avez ${lines.length} morceau(x). Il en faut exactement 4, 8 ou 16.`;return}
+  } else lines=shuffle(th.items).slice(0,size);
+  $('#t-start').disabled=true;
+  const items=shuffle(await resolveAll(lines,$('#t-msg')));
+  $('#t-start').disabled=false;
+  const missing=items.filter(t=>!t.preview).length;
+  T={rounds:[items],ri:0,mi:0,votes:{},done:false,lock:false};
+  $('#t-setup').classList.add('hide');$('#t-play').classList.remove('hide');
+  $('#t-champ').innerHTML=missing?`<p class="note">${missing} morceau(x) introuvable(s) sur Deezer : ils restent dans le tournoi, sans extrait ni pochette.</p>`:'';
+  renderT();
+};
+$('#t-quit').onclick=()=>{stopAudio();T=null;$('#t-setup').classList.remove('hide');$('#t-play').classList.add('hide')};
+const rname=n=>n===2?'Finale':n===4?'Demi-finales':n===8?'Quarts de finale':'Huitièmes de finale';
+const label=t=>t?(t.artist?t.artist+' – ':'')+t.title:'?';
+function renderBracket(){
+  const n0=T.rounds[0].length;let h='';
+  for(let r=0;;r++){
+    const cur=T.rounds[r]||[];const sz=n0/2**r;const next=T.rounds[r+1]||[];
+    if(sz===1){h+=`<div class="round"><h4>Vainqueur</h4><div class="pair"><div class="slot ${cur[0]?'w':''}">${cur[0]?'🏆 '+esc(label(cur[0])):'?'}</div></div></div>`;break}
+    h+=`<div class="round"><h4>${rname(sz)}</h4>`;
+    for(let m=0;m<sz/2;m++){
+      const a=cur[2*m],b=cur[2*m+1],w=next[m];
+      const isCur=!T.done&&r===T.ri&&m===T.mi;
+      const cls=x=>!x||!w?'':w===x?'w':'l';
+      h+=`<div class="pair ${isCur?'cur':''}"><div class="slot ${cls(a)}" title="${esc(label(a))}">${esc(label(a))}</div><div class="slot ${cls(b)}" title="${esc(label(b))}">${esc(label(b))}</div></div>`;
+    }
+    h+='</div>';
+  }
+  $('#t-bracket').innerHTML=h;
+}
+function renderT(){
+  renderBracket();if(T.done)return;
+  const cur=T.rounds[T.ri];const a=cur[2*T.mi],b=cur[2*T.mi+1];
+  $('#t-round').textContent=`${rname(cur.length)} · duel ${T.mi+1} sur ${cur.length/2}`;
+  const multi=players.length>1;const given=Object.keys(T.votes).length;
+  $('#t-turn').innerHTML=multi?`<span class="dot" style="background:${col(given)}"></span>Au tour de ${esc(players[given])} de voter`:'Choisissez votre préféré';
+  const side=(t,k)=>{
+    const vs=Object.entries(T.votes).filter(([,v])=>v===k).map(([i])=>`<span class="dot" title="${esc(players[i])}" style="background:${col(+i)}"></span>`).join('');
+    return `<div class="side" data-k="${k}">${coverImg(t)}<h3>${esc(t.title)}</h3><div class="art">${esc(t.artist)}</div>
+      <div class="row2">${t.preview?`<button class="alt" data-play="${k}">▶ Extrait</button>`:''}${dzLink(t)}</div>
+      <div class="votes">${vs}</div><button class="red" data-vote="${k}">${multi?'Je vote pour lui':'Je choisis'}</button></div>`;
+  };
+  $('#t-match').innerHTML=side(a,'a')+'<div class="vs">VS</div>'+side(b,'b');
+}
+$('#t-match').addEventListener('click',e=>{
+  if(!T)return;const cur=T.rounds[T.ri];const a=cur[2*T.mi],b=cur[2*T.mi+1];
+  const p=e.target.closest('[data-play]');if(p){playT(p.dataset.play==='a'?a:b);return}
+  const v=e.target.closest('[data-vote]');if(!v||T.lock)return;
+  T.votes[Object.keys(T.votes).length]=v.dataset.vote;
+  if(Object.keys(T.votes).length<players.length){renderT();return}
+  const na=Object.values(T.votes).filter(x=>x==='a').length,nb=players.length-na;
+  const tie=na===nb;const w=na>nb?'a':nb>na?'b':(Math.random()<.5?'a':'b');
+  renderT();T.lock=true;stopAudio();
+  $('#t-turn').textContent=players.length>1?`${na} vote(s) contre ${nb}${tie?' : égalité, tirage au sort !':''}`:'';
+  document.querySelectorAll('#t-match .side').forEach(s=>s.classList.add(s.dataset.k===w?'win':'lose'));
+  document.querySelectorAll('#t-match [data-vote]').forEach(x=>x.disabled=true);
+  setTimeout(()=>{
+    T.lock=false;(T.rounds[T.ri+1]=T.rounds[T.ri+1]||[])[T.mi]=w==='a'?a:b;T.votes={};T.mi++;
+    if(T.mi>=cur.length/2){T.ri++;T.mi=0}
+    if(T.rounds[T.ri].length===1){
+      const c=T.rounds[T.ri][0];T.done=true;renderBracket();$('#t-match').innerHTML='';$('#t-turn').textContent='';$('#t-round').textContent='Tournoi terminé';
+      $('#t-champ').innerHTML=`<div class="champ"><p>Le grand vainqueur est</p>${coverImg(c)}<h2>🏆 ${esc(c.title)}</h2><p>${esc(c.artist)}</p><button style="background:#fff;color:#1a1423" id="t-again">Rejouer</button></div>`;
+      $('#t-again').onclick=()=>$('#t-quit').click();if(c.preview)playT(c);
+    } else renderT();
+  },tie&&players.length>1?1600:1100);
+});
+
+/* ---------- Blind test ---------- */
+$('#o-eq').innerHTML='<i></i>'.repeat(9);
+const O_THEMES=[MIX,...THEMES];let oTheme='mix',dur=10,O=null;
+$('#o-themes').innerHTML=O_THEMES.map(t=>`<label><input type="radio" name="oth" value="${t.id}" ${t.id===oTheme?'checked':''}>${t.l}</label>`).join('');
+$('#o-durs').innerHTML=[[5,'5 s · expert'],[10,'10 s · normal'],[30,'30 s · détente']].map(([d,l])=>`<label><input type="radio" name="od" value="${d}" ${d===dur?'checked':''}>${l}</label>`).join('');
+$('#o-themes').addEventListener('change',e=>oTheme=e.target.value);
+$('#o-durs').addEventListener('change',e=>dur=+e.target.value);
+$('#o-start').onclick=async()=>{
+  const th=O_THEMES.find(t=>t.id===oTheme);const per=players.length>1?4:10;const n=per*players.length;
+  const pool=shuffle(th.items).slice(0,Math.min(th.items.length,n+6));
+  $('#o-start').disabled=true;
+  const tracks=(await resolveAll(pool,$('#o-msg'))).filter(t=>t.preview);
+  $('#o-start').disabled=false;
+  if(tracks.length<4){$('#o-msg').textContent="Impossible de charger les extraits depuis Deezer. Vérifiez votre connexion et réessayez.";return}
+  let order=[];while(order.length<n)order=order.concat(shuffle(tracks));
+  O={pool:tracks,rounds:order.slice(0,n),i:0,scores:players.map(()=>0),start:0,answered:false};
+  $('#o-setup').classList.add('hide');$('#o-end').classList.add('hide');$('#o-play').classList.remove('hide');
+  $('#o-best').textContent=players.length===1?`Record solo : ${store.get('mel-best',0)} points`:'';
+  roundO();
+};
+$('#o-quit').onclick=()=>{stopAudio();O=null;$('#o-play').classList.add('hide');$('#o-setup').classList.remove('hide')};
+function boardO(){
+  const rows=players.map((p,i)=>({p,i,s:O.scores[i]})).sort((a,b)=>b.s-a.s);
+  $('#o-board').innerHTML=rows.map(r=>`<li><span class="dot" style="background:${col(r.i)}"></span>${esc(r.p)}<b>${r.s}</b></li>`).join('');
+}
+function roundO(){
+  stopAudio();O.answered=false;O.start=0;
+  const m=O.rounds[O.i];const pi=O.i%players.length;
+  const wrong=shuffle(O.pool.filter(x=>x.key!==m.key)).slice(0,3);
+  O.choices=shuffle([m,...wrong]);
+  $('#o-turn').innerHTML=`${players.length>1?`<span class="dot" style="background:${col(pi)}"></span>${esc(players[pi])} · `:''}Manche ${O.i+1} sur ${O.rounds.length}`;
+  $('#o-prog').style.width=(O.i/O.rounds.length*100)+'%';
+  $('#o-choices').innerHTML=O.choices.map((c,k)=>`<button data-c="${k}" disabled>${esc(c.title)}<small>${esc(c.artist)}</small></button>`).join('');
+  $('#o-fb').textContent='Appuyez sur Écouter pour lancer l\'extrait.';$('#o-reveal').innerHTML='';
+  $('#o-listen').textContent='▶ Écouter';$('#o-listen').disabled=false;
+  $('#o-next').classList.add('hide');boardO();
+}
+$('#o-listen').onclick=()=>{
+  playT(O.rounds[O.i],dur);
+  if(!O.start){O.start=performance.now();$('#o-fb').textContent='Quel est ce morceau ?';document.querySelectorAll('#o-choices button').forEach(b=>b.disabled=false)}
+  $('#o-listen').textContent='↻ Réécouter';
+};
+$('#o-choices').addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]');if(!b||!O||O.answered)return;O.answered=true;
+  const m=O.rounds[O.i];const pi=O.i%players.length;const ok=O.choices[+b.dataset.c].key===m.key;
+  const t=(performance.now()-O.start)/1000;
+  const pts=ok?50+Math.round(50*Math.max(0,1-t/15)):0;O.scores[pi]+=pts;
+  document.querySelectorAll('#o-choices button').forEach((x,k)=>{x.disabled=true;if(O.choices[k].key===m.key)x.classList.add('ok')});
+  if(!ok)b.classList.add('ko');
+  $('#o-fb').textContent=ok?`Bravo ! +${pts} points (${t.toFixed(1)} s)`:'Raté !';
+  $('#o-reveal').innerHTML=`${m.cover?`<img src="${esc(m.cover)}" alt="">`:''}<div><b>${esc(m.title)}</b><br>${esc(m.artist)}<br>${dzLink(m)}</div>`;
+  playT(m);$('#o-listen').disabled=true;boardO();
+  $('#o-next').textContent=O.i+1<O.rounds.length?'Manche suivante':'Voir les résultats';$('#o-next').classList.remove('hide');$('#o-next').focus();
+});
+$('#o-next').onclick=()=>{O.i++;if(O.i<O.rounds.length)return roundO();endO()};
+function endO(){
+  stopAudio();$('#o-play').classList.add('hide');
+  const rows=players.map((p,i)=>({p,i,s:O.scores[i]})).sort((a,b)=>b.s-a.s);const max=O.rounds.length/players.length*100;
+  let extra='';
+  if(players.length===1){const best=store.get('mel-best',0);if(rows[0].s>best){store.set('mel-best',rows[0].s);extra='<p>Nouveau record personnel !</p>'}else extra=`<p>Votre record : ${best} points.</p>`}
+  $('#o-end').innerHTML=`<div class="champ"><p>${players.length>1?'Vainqueur':'Votre score'}</p><h2>${players.length>1?'🏆 '+esc(rows[0].p)+' · ':''}${rows[0].s} / ${max}</h2>${extra}
+  ${players.length>1?`<ol style="list-style:none;padding:0;margin:10px 0">${rows.map((r,k)=>`<li>${k+1}. ${esc(r.p)} : ${r.s} pts</li>`).join('')}</ol>`:''}
+  <button style="background:#fff;color:#1a1423" id="o-again">Rejouer</button></div>`;
+  $('#o-end').classList.remove('hide');
+  $('#o-again').onclick=()=>{$('#o-end').classList.add('hide');$('#o-setup').classList.remove('hide')};
+}
+
+renderPlayers();route();
+}
+</script>
+</body>
+</html>
