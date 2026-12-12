@@ -368,6 +368,7 @@ function jsonp(url){return new Promise((res,rej)=>{
   window[cb]=d=>{clean();res(d)};s.onerror=()=>{clean();rej(new Error('réseau'))};
   s.src=url+'&output=jsonp&callback='+cb;document.head.appendChild(s);
 })}
+async function dz(url){for(let t=0;t<4;t++){const d=await jsonp(url);if(!(d&&d.error&&d.error.code===4))return d;await new Promise(r=>setTimeout(r,1200*(t+1)))}throw new Error('quota')}
 const cache={}; // en mémoire : les liens d'extraits Deezer expirent après ~20 min
 const BAD=/remix|edit|live|karaoke|version|mix|cover|instrumental|acoustic|remaster|intro|tribute|medley|extended/i;
 async function resolve(line,force){
@@ -377,15 +378,15 @@ async function resolve(line,force){
   const qs=title?[`artist:"${artist}" track:"${title}"`,`${artist} ${title}`]:[base];
   const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
   const want=norm(artist);const okArtist=t=>!title||norm(t.artist.name).includes(want.slice(0,6))||want.includes(norm(t.artist.name));
-  const rankC=c=>c.filter(t=>t.preview&&okArtist(t)).sort((x,y)=>(BAD.test(x.title)?1:0)-(BAD.test(y.title)?1:0)||y.rank-x.rank)[0];
-  let hit=null;
+  const rankC=(c,strict)=>c.filter(t=>t.preview&&(strict||okArtist(t))).sort((x,y)=>(BAD.test(x.title)?1:0)-(BAD.test(y.title)?1:0)||y.rank-x.rank)[0];
+  let hit=null,failed=false;
   for(const q of qs){
-    try{const d=await jsonp('https://api.deezer.com/search?limit=15&q='+encodeURIComponent(q));const h=rankC(d.data||[]);if(h&&(!hit||(BAD.test(hit.title)&&!BAD.test(h.title))))hit=h;}catch(e){}
+    try{const d=await dz('https://api.deezer.com/search?limit=15&q='+encodeURIComponent(q));const h=rankC(d.data||[],q===qs[0]&&!!title);if(h&&(!hit||(BAD.test(hit.title)&&!BAD.test(h.title))))hit=h;}catch(e){failed=true}
     if(hit&&!BAD.test(hit.title))break;
   }
   const r=hit?{key:line,title:hit.title_short||hit.title,artist:hit.artist.name,cover:hit.album.cover_xl||hit.album.cover_big,preview:hit.preview,link:hit.link,at:Date.now(),year}
             :{key:line,title:title||base,artist:title?artist:'',cover:'',preview:'',link:'',year};
-  cache[line]=r;return r;
+  if(hit||!failed)cache[line]=r;return r;
 }
 async function resolveAll(lines,msgEl){
   const out=[];let done=0;
@@ -685,7 +686,7 @@ $('#f-prev').onclick=()=>{if(F.i>0){F.i--;roundF()}};
 $('#f-skip').onclick=()=>{delete F.picks[YEARS[F.i]];nextF()};
 $('#f-search').addEventListener('submit',async e=>{
   e.preventDefault();const q=$('#f-q').value.trim();if(!q)return;$('#f-res').innerHTML='<p class="note">Recherche…</p>';
-  try{const d=await jsonp('https://api.deezer.com/search?limit=8&q='+encodeURIComponent(q));
+  try{const d=await dz('https://api.deezer.com/search?limit=8&q='+encodeURIComponent(q));
     fList.r=(d.data||[]).filter(t=>t.preview).map(h=>({key:'s'+h.id,title:h.title_short||h.title,artist:h.artist.name,cover:h.album.cover_xl||h.album.cover_big,preview:h.preview,link:h.link,at:Date.now()}));
     $('#f-res').innerHTML=fList.r.length?fList.r.map((t,k)=>fcard(t,'r'+k)).join(''):'<p class="note">Aucun résultat.</p>';
   }catch(err){$('#f-res').innerHTML='<p class="note">La recherche a échoué. Réessayez.</p>'}
