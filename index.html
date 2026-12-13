@@ -422,15 +422,17 @@ async function pickFound(all,n,msgEl){
 /* ---------- Lecture ---------- */
 const aud=$('#aud');let eqTimer=null,stopTimer=null;
 function stopAudio(){aud.pause();clearInterval(eqTimer);clearTimeout(stopTimer);document.querySelectorAll('#o-eq i').forEach(i=>i.style.height='12px')}
-function play(url,secs){
+function play(url,secs,tail){
   stopAudio();if(!url)return;
-  aud.src=url;aud.currentTime=0;aud.play().catch(()=>{});
+  aud.src=url;aud.currentTime=0;
+  if(tail){aud.addEventListener('loadedmetadata',()=>{const d=isFinite(aud.duration)?aud.duration:30;aud.currentTime=Math.max(0,d-tail-0.3)},{once:true})}
+  aud.play().catch(()=>{});
   const bars=document.querySelectorAll('#o-eq i');
   eqTimer=setInterval(()=>bars.forEach(i=>i.style.height=(12+Math.random()*58)+'px'),120);
   if(secs)stopTimer=setTimeout(stopAudio,secs*1000);
 }
 aud.addEventListener('ended',()=>{clearInterval(eqTimer)});
-async function playT(t,secs){if(t.at&&Date.now()-t.at>15*60e3){const f=await resolve(t.key,true);t.preview=f.preview;t.at=f.at}play(t.preview,secs)}
+async function playT(t,secs,tail){if(t.at&&Date.now()-t.at>15*60e3){const f=await resolve(t.key,true);t.preview=f.preview;t.at=f.at}play(t.preview,secs,tail)}
 const coverImg=(t,cls='cover')=>t.cover?`<img class="${cls}" src="${esc(t.cover)}" alt="Pochette : ${esc(t.title)}" loading="lazy">`:`<div class="${cls}"></div>`;
 const dzLink=t=>t.link?`<a class="dz" href="${esc(t.link)}" target="_blank" rel="noopener">Écouter sur Deezer</a>`:'';
 
@@ -566,12 +568,13 @@ function roundO(){
   $('#o-listen').textContent='▶ Écouter';$('#o-listen').disabled=false;
   document.querySelectorAll('#o-buzz .bz').forEach(b=>{b.disabled=true;b.classList.remove('out','on')});
   $('#o-next').classList.add('hide');boardO();
+  $('#o-listen').onclick();
 }
 const setChoices=on=>document.querySelectorAll('#o-choices button').forEach(b=>{if(!b.classList.contains('ko'))b.disabled=!on});
 $('#o-listen').onclick=()=>{
   if(O.buzz&&O.buzzer!==null)return;
   $('#o-choices').classList.remove('wait');
-  playT(O.rounds[O.i],dur);
+  playT(O.rounds[O.i],dur,dur<30?dur:0);
   if(!O.start){O.start=performance.now();
     if(O.buzz){$('#o-fb').textContent='Buzzez dès que vous reconnaissez le morceau !';document.querySelectorAll('#o-buzz .bz').forEach(b=>b.disabled=false)}
     else{$('#o-fb').textContent='Quel est ce morceau ?';setChoices(true)}}
@@ -586,12 +589,8 @@ function buzzIn(i){
 $('#o-buzz').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)buzzIn(+b.dataset.b)});
 addEventListener('keydown',e=>{if(!O||!O.buzz||e.repeat||!document.querySelector('#v-blindtest.on')||(e.target.matches&&e.target.matches('input,textarea,select')))return;const k=BUZZ_KEYS.indexOf(e.key.toLowerCase());if(k>=0&&k<players.length){e.preventDefault();buzzIn(k)}});
 function eqOn(){clearInterval(eqTimer);const bars=document.querySelectorAll('#o-eq i');eqTimer=setInterval(()=>bars.forEach(i=>i.style.height=(12+Math.random()*58)+'px'),120)}
-// l'extrait continue là où il en était (sans repartir du début)
-function keepPlaying(m){
-  clearTimeout(stopTimer);
-  if(O&&O.start&&aud.src&&!aud.ended&&aud.currentTime>0){aud.play().catch(()=>{});eqOn()}
-  else playT(m);
-}
+// après la réponse : l'extrait complet repart depuis son début
+function keepPlaying(m){clearTimeout(stopTimer);playT(m)}
 function revealO(ok,pts,t){
   O.answered=true;const m=O.rounds[O.i];
   document.querySelectorAll('#o-choices button').forEach((x,k)=>{x.disabled=true;if(O.choices[k].key===m.key)x.classList.add('ok')});
