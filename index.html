@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mélodrome</title>
+<title>Mélodrome · jeux musicaux 80, 90, 2000</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='14' fill='%23ff4d2e'/%3E%3Ccircle cx='15' cy='15' r='5' fill='%231a1423'/%3E%3C/svg%3E">
+<meta property="og:title" content="Mélodrome · les tubes de votre jeunesse, en jeu">
+<meta property="og:description" content="Tournois de tubes, blind test, « Quelle année ? » et ta frise musicale 1990–2010. Seul ou entre amis, avec les vrais extraits.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sofo57.github.io/melodrome-jeu/og.png">
+<meta property="og:url" content="https://sofo57.github.io/melodrome-jeu/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a1423">
 <meta name="description" content="Jeux musicaux des années 80, 90 et 2000 : tournois de tubes et blind test, seul ou entre amis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -19,7 +27,8 @@ h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}
 header{background:var(--deep);color:#fff}
 header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px}
 .logo{font-weight:800;font-size:22px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
-nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;max-width:100%}nav a{flex:none}
+@media(max-width:700px){nav{margin-left:0;width:100%;padding-bottom:8px}}
 nav a{color:#fff;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500}
 nav a[aria-current]{background:var(--red)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
@@ -110,13 +119,24 @@ textarea{width:100%;min-height:200px;border-radius:16px}
 .fcard b{font-size:15px;line-height:1.2;overflow-wrap:anywhere}
 .fcard small{color:var(--mute)}
 .fcard .row2 button{min-height:36px;padding:6px 12px;font-size:14px}
+.saved{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:640px}
+.saved li{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:14px;padding:8px 8px 8px 14px}
+.saved li span{flex:1;display:flex;flex-direction:column}
+.saved small{color:var(--mute)}
 .tl{list-style:none;margin:20px 0;padding:0 0 0 24px;border-left:4px solid var(--red);display:flex;flex-direction:column;gap:12px}
-.tl li{display:flex;align-items:center;gap:14px;position:relative}
+.tl li{display:flex;align-items:center;gap:14px;position:relative;cursor:pointer;border-radius:12px;padding:4px}
+.tl li:hover{background:var(--soft)}
+.tl li.empty{opacity:.6}
 .tl li::before{content:'';position:absolute;left:-33px;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--bg)}
 .tl .y{font-weight:800;font-size:22px;width:3em;flex:none}
 .tl img,.tl .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--line);flex:none}
 .tl .t b{display:block;line-height:1.2}
 .tl .t small{color:var(--mute)}
+.buzz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;width:100%}
+.bz{background:var(--c);color:#1a1423;min-height:72px;font-size:20px;border-radius:18px;flex-direction:column;gap:0}
+.bz small{font-weight:500;font-size:13px;opacity:.8}
+.bz.on{outline:4px solid #fff;transform:scale(1.04)}
+.bz.out{opacity:.3}
 .hide{display:none!important}
 footer{background:var(--deep);color:#b9aec4;font-size:14px;padding-block:24px}
 footer a{color:#fff}
@@ -214,8 +234,11 @@ footer a{color:#fff}
     <h1>Blind test</h1>
     <p>Appuyez sur « Écouter », puis trouvez le morceau. Plus vous répondez vite, plus vous marquez (jusqu'à 100 points par manche).</p>
     <h3>Thème</h3><div class="opts" id="o-themes"></div>
+    <h3>Décennie</h3><div class="opts" id="o-decs"></div>
     <h3>Durée de l'extrait</h3><div class="opts" id="o-durs"></div>
+    <h3>À plusieurs</h3><div class="opts" id="o-modes"></div>
     <p id="o-who"></p>
+    <p class="note"><span id="o-count"></span> Les titres déjà entendus sont mis de côté. <button type="button" class="alt" id="o-reset" style="min-height:32px;padding:4px 12px;font-size:14px">Effacer l'historique</button></p>
     <p class="load" id="o-msg"></p>
     <button class="red" id="o-start">Commencer</button>
   </div>
@@ -225,6 +248,7 @@ footer a{color:#fff}
       <div class="bar"><i id="o-prog"></i></div>
       <div class="eq" id="o-eq"></div>
       <button class="red" id="o-listen">▶ Écouter</button>
+      <div class="buzz hide" id="o-buzz"></div>
       <div class="choices" id="o-choices"></div>
       <div id="o-fb" style="font-weight:700;min-height:1.5em"></div>
       <div id="o-reveal" class="reveal"></div>
@@ -267,6 +291,7 @@ footer a{color:#fff}
     <h3>2. Quel genre ?</h3>
     <div class="opts" id="f-genre"></div>
     <button class="red" id="f-go">C'est parti</button>
+    <div id="f-saved" style="margin-top:28px"></div>
   </div>
   <div id="f-play" class="hide">
     <div class="row2" style="justify-content:space-between"><p class="note" id="f-ctx" style="margin:0"></p><button class="alt" id="f-quit">Recommencer</button></div>
@@ -279,8 +304,8 @@ footer a{color:#fff}
   </div>
   <div id="f-end" class="hide">
     <h1>Votre frise</h1>
-    <p id="f-endctx" class="note"></p>
-    <div class="opts"><button class="red" id="f-png">Télécharger l'image</button><button class="alt" id="f-copy">Copier la liste</button><button class="alt" id="f-again">Faire une autre frise</button></div>
+    <p id="f-endctx" class="note"></p><p class="note">Cliquez sur une année pour changer son titre.</p>
+    <div class="opts"><button class="red" id="f-share" hidden>Partager</button><button class="red" id="f-png">Télécharger l'image</button><button class="alt" id="f-copy">Copier la liste</button><button class="alt" id="f-again">Faire une autre frise</button></div>
     <p class="note" id="f-expmsg"></p>
     <ol class="tl" id="f-tl"></ol>
   </div>
@@ -322,8 +347,8 @@ const FRISE={
   1996:["Doc Gynéco – Né ici","Doc Gynéco – Viens voir le docteur","Stomy Bugsy – Mon papa à moi est un gangster","Ministère A.M.E.R. – Sacrifice de poulets"],
   1997:["IAM – Petit frère","IAM – Demain c'est loin","IAM – L'école du micro d'argent","Ménélik – Bye Bye","Passi – Je zappe et je mate","Fabe – Ça fait partie de mon passé"],
   1998:["Suprême NTM – Ma Benz","Suprême NTM – That's My People","Ärsenik – Boxe avec les mots","Oxmo Puccino – L'enfant seul","Ideal J – Hardcore","Manau – La Tribu de Dana"],
-  1999:["113 – Tonton du bled","113 – Les Princes de la ville","Saïan Supa Crew – Angela","Faf Larage – Pas le temps","Bisso Na Bisso – Show ce soir"],
-  2000:["Lunatic – Le crime paie","Disiz la Peste – J'pète les plombs","113 – Jackpotes 2000"],
+  1999:["113 – Tonton du bled","Saïan Supa Crew – Angela","Faf Larage – Pas le temps","Bisso Na Bisso – Show ce soir"],
+  2000:["Lunatic – Le crime paie","Disiz la Peste – J'pète les plombs"],
   2001:["Fonky Family – Art de rue","Rohff – Qui est l'exemple ?","Sniper – Brûle","Kery James – Si c'était à refaire","Saïan Supa Crew – X Raisons"],
   2002:["Booba – Ma définition"],
   2003:["Diam's – DJ","Sniper – Gravé dans la roche","Mafia K'1 Fry – Pour ceux","IAM – Revoir un printemps"],
@@ -333,7 +358,7 @@ const FRISE={
   2007:["Soprano – Ferme les yeux et imagine-toi","Diam's – Ma France à moi"],2008:["Booba – Game Over"],
   2009:["Diam's – Enfants du désert"],
   2010:["Sexion d'Assaut – Désolé","Sexion d'Assaut – Wati by Night"]
- },rnb:{"1990": [], "1991": [], "1992": [], "1993": [], "1994": [], "1995": [], "1996": [], "1997": [], "1998": ["Lââm – Petite sœur", "Alliage – Baby Boy"], "1999": ["Lââm – Jamais loin de toi"], "2000": ["Assia – Elle est à toi"], "2001": ["Matt Houston – Joue pas"], "2002": ["Willy Denzey – L'orphelin", "Wallen – Celle qui fait l'amour"], "2003": ["Corneille – Parce qu'on vient de loin", "Matt Houston – Positif"], "2004": ["K-Maro – Femme like U", "K-Maro – Crazy", "Amel Bent – Ma philosophie", "M. Pokora – Elle me contrôle", "Corneille – Seul au monde"], "2005": ["Amel Bent – Ne retiens pas tes larmes", "M. Pokora – Showbiz (The Battle)", "Shy'm – Femme de couleur"], "2006": ["Vitaa – Confessions nocturnes", "M. Pokora – De retour", "Shy'm – Victoire"], "2007": ["Kenza Farah – Lettre du front", "Vitaa – À fleur de toi", "Amel Bent – Nouveau souffle"], "2008": ["M. Pokora – Dangerous", "M. Pokora – Juste une photo de toi", "Zaho – C'est chelou", "Zaho – Je te promets"], "2009": ["Kenza Farah – Sans jamais se plaindre", "Shy'm – Si tu savais"], "2010": ["Shy'm – Je sais", "Zaho – Divine idylle"]},electro:{"1990": [], "1991": [], "1992": [], "1993": [], "1994": [], "1995": ["Daft Punk – Da Funk"], "1996": ["Daft Punk – Da Funk", "St Germain – Alabama Blues"], "1997": ["Daft Punk – Around the World", "Daft Punk – Burnin'", "Daft Punk – Revolution 909"], "1998": ["Stardust – Music Sounds Better with You", "Air – Sexy Boy", "Bob Sinclar – Gym Tonic", "Air – Kelly Watch the Stars"], "1999": ["Cassius – Cassius 1999", "Cassius – Feeling for You", "Mr. Oizo – Flat Beat", "Bob Sinclar – I Feel for You"], "2000": ["Modjo – Lady (Hear Me Tonight)", "Superfunk – Lucky Star", "Daft Punk – One More Time", "Alan Braxe – Intro"], "2001": ["Daft Punk – Digital Love", "Daft Punk – Harder, Better, Faster, Stronger", "Air – Radio #1"], "2002": ["David Guetta – Just a Little More Love", "David Guetta – Love Don't Let Me Go", "Martin Solveig – Rocking Music"], "2003": ["Bob Sinclar – Kiss My Eyes", "Cassius – The Sound of Violence"], "2004": ["David Guetta – The World Is Mine", "Martin Solveig – Everybody", "Bob Sinclar – You Could Be My Lover"], "2005": ["Bob Sinclar – Love Generation", "Daft Punk – Robot Rock", "Martin Solveig – Rejection", "Daft Punk – Technologic"], "2006": ["Bob Sinclar – World, Hold On", "Justice – We Are Your Friends", "Bob Sinclar – Rock This Party"], "2007": ["Justice – D.A.N.C.E.", "David Guetta – Love Is Gone", "Justice – Genesis"], "2008": ["Laurent Wolf – No Stress", "Martin Solveig – C'est la vie", "Sébastien Tellier – Divine", "Justice – DVNO", "Bob Sinclar – What I Want"], "2009": ["David Guetta – When Love Takes Over", "David Guetta – Sexy Bitch", "Laurent Wolf – Wash My World", "Yuksek – Tonight"], "2010": ["Martin Solveig – Hello", "David Guetta – Gettin' Over You", "David Guetta – Who's That Chick?", "Bob Sinclar – Rock the Boat"]},pop:{"1990": ["Vanessa Paradis – Tandem", "Roch Voisine – Hélène", "Patrick Bruel – Place des grands hommes", "Zouk Machine – Maldòn"], "1991": ["Mylène Farmer – Désenchantée", "Fredericks Goldman Jones – Né en 17 à Leidenstadt", "Mylène Farmer – Je t'aime mélancolie"], "1992": ["Pow woW – Le chat", "Vanessa Paradis – Be My Baby", "Les Innocents – L'autre Finistère", "Jordy – Dur dur d'être bébé !"], "1993": ["Alain Souchon – Foule sentimentale", "Jean-Jacques Goldman – Rouge", "Patricia Kaas – Entrer dans la lumière"], "1994": ["Francis Cabrel – La Corrida", "Axelle Red – Sensualité", "Pascal Obispo – Tombé pour elle"], "1995": ["Céline Dion – Pour que tu m'aimes encore", "Céline Dion – Je sais pas", "Ophélie Winter – Dieu m'a donné la foi", "Zazie – Larsen", "Mylène Farmer – XXL"], "1996": ["Khaled – Aïcha", "Pascal Obispo – Lucie", "Mylène Farmer – California"], "1997": ["2Be3 – Partir un jour", "Florent Pagny – Savoir aimer", "Lara Fabian – Tout", "Allan Théo – Emmène-moi"], "1998": ["Larusso – Tu m'oublieras", "Garou – Belle", "2Be3 – Toujours là pour toi", "Manau – La Tribu de Dana"], "1999": ["Hélène Ségara – Il y a trop de gens qui t'aiment", "Zebda – Tomber la chemise", "Johnny Hallyday – Vivre pour le meilleur"], "2000": ["Alizée – Moi... Lolita", "Les Dix Commandements – L'envie d'aimer", "Roméo et Juliette – Les Rois du monde"], "2001": ["Garou – Sous le vent", "Lorie – Près de moi", "Alizée – L'Alizé", "Natasha St-Pier – Je n'ai que mon âme"], "2002": ["Jenifer – J'attends l'amour", "Lorie – J'ai besoin d'amour", "Star Academy – La Musique (Angelica)", "Calogero – En apesanteur"], "2003": ["Nolwenn Leroy – Cassé", "Jenifer – Au soleil", "Lorie – Toute seule"], "2004": ["Les Choristes – Vois sur ton chemin", "Lorie – Ensorcelée", "Grégory Lemarchal – Écris l'histoire"], "2005": ["Raphaël – Caravane", "Bénabar – Le dîner", "Calogero – Face à la mer"], "2006": ["Yannick Noah – Aux arbres citoyens", "Christophe Willem – Double je"], "2007": ["Christophe Maé – On s'attache", "Renan Luce – Les voisines", "Thomas Dutronc – J'aime plus Paris"], "2008": ["Grégoire – Toi + Moi", "Christophe Maé – Il est où le bonheur", "Julien Doré – Les limites"], "2009": ["Cœur de pirate – Comme des enfants", "Pony Pony Run Run – Hey You", "Christophe Maé – Belle demoiselle"], "2010": ["Stromae – Alors on danse", "Zaz – Je veux", "Yannick Noah – Angela"]},rock:{"1990": ["Noir Désir – Aux sombres héros de l'amer", "Mano Negra – King Kong Five"], "1991": [], "1992": ["Noir Désir – Tostaky", "Les Innocents – L'autre Finistère"], "1993": ["Indochine – Un jour dans notre vie"], "1994": ["Noir Désir – Lazy", "Les Wampas – Petite fille"], "1995": [], "1996": ["Noir Désir – Un jour en France", "Noir Désir – L'homme pressé"], "1997": ["Louise Attaque – Léa", "Louise Attaque – J't'emmène au vent", "Dolly – Je n'veux pas rester sage"], "1998": ["Matmatah – Lambé an dro", "Louise Attaque – Ton invitation", "Matmatah – L'Apologie"], "1999": ["Saez – Jeune et con", "Indochine – Juste toi et moi"], "2000": ["Louise Attaque – Si l'on marchait jusqu'à demain", "Saez – Sexe"], "2001": ["Noir Désir – Le vent nous portera", "Noir Désir – Des visages des figures"], "2002": ["Indochine – J'ai demandé à la lune", "Indochine – Mao Boy !"], "2003": ["Kyo – Le chemin", "Kyo – Dernière danse", "Mickey 3D – Respire", "Superbus – Tchi-Cum-Bah"], "2004": ["Kyo – Je saigne encore", "Luke – La tête en arrière", "Superbus – Lola"], "2005": ["Indochine – Alice & June", "Déportivo – Paratonnerre", "Superbus – Pop'n'Gum"], "2006": ["Superbus – Butterfly", "Kyo – Contact"], "2007": ["BB Brunes – Le Gang", "Naast – Mauvais garçon"], "2008": ["BB Brunes – Dis-moi", "Phoenix – Lisztomania", "Pony Pony Run Run – Hey You"], "2009": ["Phoenix – 1901", "Indochine – Little Dolls", "Shaka Ponk – Wanna Get Free"], "2010": ["Shaka Ponk – My Name Is Stain", "BB Brunes – Lalalove You"]}},
+ },rnb:{"1990": [], "1991": [], "1992": [], "1993": [], "1994": [], "1995": [], "1996": [], "1997": [], "1998": ["Lââm – Petite sœur", ], "1999": ["Lââm – Jamais loin de toi"], "2000": ["Assia – Elle est à toi"], "2001": [], "2002": ["Willy Denzey – L'orphelin", "Wallen – Celle qui fait l'amour"], "2003": ["Corneille – Parce qu'on vient de loin", "Matt Houston – Positif"], "2004": ["K-Maro – Femme like U", "K-Maro – Crazy", "Amel Bent – Ma philosophie", "M. Pokora – Elle me contrôle", "Corneille – Seul au monde"], "2005": ["Amel Bent – Ne retiens pas tes larmes", "M. Pokora – Showbiz (The Battle)", "Shy'm – Femme de couleur"], "2006": ["Vitaa – Confessions nocturnes", "M. Pokora – De retour", "Shy'm – Victoire"], "2007": ["Kenza Farah – Lettre du front", "Vitaa – À fleur de toi", ], "2008": ["M. Pokora – Dangerous", "M. Pokora – Juste une photo de toi", "Zaho – C'est chelou", "Zaho – Je te promets"], "2009": ["Kenza Farah – Sans jamais se plaindre", "Shy'm – Si tu savais"], "2010": ["Shy'm – Je sais", ]},electro:{"1990": [], "1991": [], "1992": [], "1993": [], "1994": [], "1995": ["Daft Punk – Da Funk"], "1996": ["Daft Punk – Da Funk", "St Germain – Alabama Blues"], "1997": ["Daft Punk – Around the World", "Daft Punk – Burnin'", "Daft Punk – Revolution 909"], "1998": ["Stardust – Music Sounds Better with You", "Air – Sexy Boy", "Bob Sinclar – Gym Tonic", "Air – Kelly Watch the Stars"], "1999": ["Cassius – Cassius 1999", "Cassius – Feeling for You", "Mr. Oizo – Flat Beat", "Bob Sinclar – I Feel for You"], "2000": ["Modjo – Lady (Hear Me Tonight)", "Superfunk – Lucky Star", "Daft Punk – One More Time", "Alan Braxe – Intro"], "2001": ["Daft Punk – Digital Love", "Daft Punk – Harder, Better, Faster, Stronger", "Air – Radio #1"], "2002": ["David Guetta – Just a Little More Love", "David Guetta – Love Don't Let Me Go", "Martin Solveig – Rocking Music"], "2003": ["Bob Sinclar – Kiss My Eyes", "Cassius – The Sound of Violence"], "2004": ["David Guetta – The World Is Mine", "Martin Solveig – Everybody", ], "2005": ["Bob Sinclar – Love Generation", "Daft Punk – Robot Rock", "Martin Solveig – Rejection", "Daft Punk – Technologic"], "2006": ["Bob Sinclar – World, Hold On", "Justice – We Are Your Friends", "Bob Sinclar – Rock This Party"], "2007": ["Justice – D.A.N.C.E.", "David Guetta – Love Is Gone", "Justice – Genesis"], "2008": ["Laurent Wolf – No Stress", "Martin Solveig – C'est la vie", "Sébastien Tellier – Divine", "Justice – DVNO", "Bob Sinclar – What I Want"], "2009": ["David Guetta – When Love Takes Over", "David Guetta – Sexy Bitch", "Laurent Wolf – Wash My World", "Yuksek – Tonight"], "2010": ["Martin Solveig – Hello", "David Guetta – Gettin' Over You", "David Guetta – Who's That Chick?", "Bob Sinclar – Rock the Boat"]},pop:{"1990": ["Vanessa Paradis – Tandem", "Roch Voisine – Hélène", "Patrick Bruel – Place des grands hommes", "Zouk Machine – Maldòn"], "1991": ["Mylène Farmer – Désenchantée", "Fredericks Goldman Jones – Né en 17 à Leidenstadt", "Mylène Farmer – Je t'aime mélancolie"], "1992": ["Pow woW – Le chat", "Vanessa Paradis – Be My Baby", "Les Innocents – L'autre Finistère", "Jordy – Dur dur d'être bébé !"], "1993": ["Alain Souchon – Foule sentimentale", "Jean-Jacques Goldman – Rouge", "Patricia Kaas – Entrer dans la lumière"], "1994": ["Francis Cabrel – La Corrida", "Axelle Red – Sensualité", "Pascal Obispo – Tombé pour elle"], "1995": ["Céline Dion – Pour que tu m'aimes encore", "Céline Dion – Je sais pas", "Ophélie Winter – Dieu m'a donné la foi", "Zazie – Larsen", "Mylène Farmer – XXL"], "1996": ["Khaled – Aïcha", "Pascal Obispo – Lucie", "Mylène Farmer – California"], "1997": ["2Be3 – Partir un jour", "Florent Pagny – Savoir aimer", "Lara Fabian – Tout", "Allan Théo – Emmène-moi"], "1998": ["Larusso – Tu m'oublieras", "Garou – Belle", "2Be3 – Toujours là pour toi", "Manau – La Tribu de Dana"], "1999": ["Hélène Ségara – Il y a trop de gens qui t'aiment", "Zebda – Tomber la chemise", "Johnny Hallyday – Vivre pour le meilleur"], "2000": ["Alizée – Moi... Lolita", "Les Dix Commandements – L'envie d'aimer", "Roméo et Juliette – Les Rois du monde"], "2001": ["Garou – Sous le vent", "Lorie – Près de moi", "Alizée – L'Alizé", "Natasha St-Pier – Je n'ai que mon âme"], "2002": ["Jenifer – J'attends l'amour", "Lorie – J'ai besoin d'amour", "Star Academy – La Musique (Angelica)", "Calogero – En apesanteur"], "2003": ["Nolwenn Leroy – Cassé", "Jenifer – Au soleil", "Lorie – Toute seule"], "2004": ["Les Choristes – Vois sur ton chemin", "Lorie – Ensorcelée", "Grégory Lemarchal – Écris l'histoire"], "2005": ["Raphaël – Caravane", "Bénabar – Le dîner", "Calogero – Face à la mer"], "2006": ["Yannick Noah – Aux arbres citoyens", "Christophe Willem – Double je"], "2007": ["Christophe Maé – On s'attache", "Renan Luce – Les voisines", "Thomas Dutronc – J'aime plus Paris"], "2008": ["Grégoire – Toi + Moi", "Christophe Maé – Il est où le bonheur", "Julien Doré – Les limites"], "2009": ["Cœur de pirate – Comme des enfants", "Pony Pony Run Run – Hey You", "Christophe Maé – Belle demoiselle"], "2010": ["Stromae – Alors on danse", "Zaz – Je veux", "Yannick Noah – Angela"]},rock:{"1990": ["Noir Désir – Aux sombres héros de l'amer", "Mano Negra – King Kong Five"], "1991": [], "1992": ["Noir Désir – Tostaky", "Les Innocents – L'autre Finistère"], "1993": ["Indochine – Un jour dans notre vie"], "1994": ["Noir Désir – Lazy", "Les Wampas – Petite fille"], "1995": [], "1996": ["Noir Désir – Un jour en France", "Noir Désir – L'homme pressé"], "1997": ["Louise Attaque – Léa", "Louise Attaque – J't'emmène au vent", "Dolly – Je n'veux pas rester sage"], "1998": ["Matmatah – Lambé an dro", "Louise Attaque – Ton invitation", "Matmatah – L'Apologie"], "1999": ["Saez – Jeune et con", "Indochine – Juste toi et moi"], "2000": ["Louise Attaque – Si l'on marchait jusqu'à demain", "Saez – Sexe"], "2001": ["Noir Désir – Le vent nous portera", "Noir Désir – Des visages des figures"], "2002": ["Indochine – J'ai demandé à la lune", "Indochine – Mao Boy !"], "2003": ["Kyo – Le chemin", "Kyo – Dernière danse", "Mickey 3D – Respire", "Superbus – Tchi-Cum-Bah"], "2004": ["Kyo – Je saigne encore", , "Superbus – Lola"], "2005": ["Indochine – Alice & June", "Déportivo – Paratonnerre", "Superbus – Pop'n'Gum"], "2006": ["Superbus – Butterfly", "Kyo – Contact"], "2007": ["BB Brunes – Le Gang", "Naast – Mauvais garçon"], "2008": ["BB Brunes – Dis-moi", "Phoenix – Lisztomania", "Pony Pony Run Run – Hey You"], "2009": ["Phoenix – 1901", "Indochine – Little Dolls", "Shaka Ponk – Wanna Get Free"], "2010": ["Shaka Ponk – My Name Is Stain", "BB Brunes – Lalalove You"]}},
  monde:{rap:{
   1990:["MC Hammer – U Can't Touch This","Vanilla Ice – Ice Ice Baby","Snap! – The Power"],
   1991:["Naughty by Nature – O.P.P.","Salt-N-Pepa – Let's Talk About Sex","DJ Jazzy Jeff & The Fresh Prince – Summertime","P.M. Dawn – Set Adrift on Memory Bliss","Cypress Hill – How I Could Just Kill a Man"],
@@ -378,7 +403,8 @@ async function resolve(line,force){
   const qs=title?[`artist:"${artist}" track:"${title}"`,`${artist} ${title}`]:[base];
   const norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
   const want=norm(artist);const okArtist=t=>!title||norm(t.artist.name).includes(want.slice(0,6))||want.includes(norm(t.artist.name));
-  const rankC=(c,strict)=>c.filter(t=>t.preview&&(strict||okArtist(t))).sort((x,y)=>(BAD.test(x.title)?1:0)-(BAD.test(y.title)?1:0)||y.rank-x.rank)[0];
+  const wantT=norm(title).slice(0,8);const tm=t=>!title||norm(t.title).includes(wantT);
+  const rankC=(c,strict)=>c.filter(t=>t.preview&&(okArtist(t)||(strict&&tm(t)))).sort((x,y)=>(tm(y)?1:0)-(tm(x)?1:0)||(BAD.test(x.title)?1:0)-(BAD.test(y.title)?1:0)||y.rank-x.rank)[0];
   let hit=null,failed=false;
   for(const q of qs){
     try{const d=await dz('https://api.deezer.com/search?limit=15&q='+encodeURIComponent(q));const h=rankC(d.data||[],q===qs[0]&&!!title);if(h&&(!hit||(BAD.test(hit.title)&&!BAD.test(h.title))))hit=h;}catch(e){failed=true}
@@ -430,8 +456,8 @@ const col=i=>COLORS[i%COLORS.length];
 function renderPlayers(){
   $('#plist').innerHTML=players.map((p,i)=>`<span class="chip"><span class="dot" style="background:${col(i)}"></span>${esc(p)}<button data-rm="${i}" aria-label="Retirer ${esc(p)}" ${players.length<2?'disabled':''}>✕</button></span>`).join('');
   store.set('mel-players',players);
-  const who=players.length>1?`${players.length} joueurs : ${players.join(', ')}. Chacun joue 4 manches, à tour de rôle.`:`Mode solo : 10 manches. Ajoutez des joueurs sur l'accueil pour jouer à plusieurs.`;
-  $('#o-who').textContent=who;$('#a-who').textContent=who;
+  const who=players.length>1?`${players.length} joueurs : ${players.join(', ')}. Chacun joue 4 manches, à tour de rôle.`:`Mode solo : 10 manches. Ajoutez des joueurs dans « Qui joue ? » sur l'accueil pour jouer à plusieurs.`;
+  $('#o-who').textContent=who;$('#a-who').textContent=who;if(typeof whoO==='function')try{whoO()}catch(e){}
 }
 $('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;players.splice(+b.dataset.rm,1);renderPlayers()});
 $('#padd').addEventListener('submit',e=>{e.preventDefault();const v=$('#pname').value.trim();if(!v||players.length>=6)return;if(players.length===1&&players[0]==='Joueur 1')players=[];players.push(v);$('#pname').value='';renderPlayers()});
@@ -495,10 +521,10 @@ function renderT(){
   const multi=players.length>1;const given=Object.keys(T.votes).length;
   $('#t-turn').innerHTML=multi?`<span class="dot" style="background:${col(given)}"></span>Au tour de ${esc(players[given])} de voter`:'Choisissez votre préféré';
   const side=(t,k)=>{
-    const vs=Object.entries(T.votes).filter(([,v])=>v===k).map(([i])=>`<span class="dot" title="${esc(players[i])}" style="background:${col(+i)}"></span>`).join('');
+    const vs=Object.entries(T.votes).filter(([v])=>v===k).map(([i])=>`<span class="dot" title="${esc(players[i])}" style="background:${col(+i)}"></span>`).join('');
     return `<div class="side" data-k="${k}">${coverImg(t)}<h3>${esc(t.title)}</h3><div class="art">${esc(t.artist)}</div>
       <div class="row2">${t.preview?`<button class="alt" data-play="${k}">▶ Extrait</button>`:''}${dzLink(t)}</div>
-      <div class="votes">${vs}</div><button class="red" data-vote="${k}">${multi?'Je vote pour lui':'Je choisis'}</button></div>`;
+      <div class="votes">${vs}</div><button class="red" data-vote="${k}">${multi?'Je vote pour ce titre':'Je choisis'}</button></div>`;
   };
   $('#t-match').innerHTML=side(a,'a')+'<div class="vs">VS</div>'+side(b,'b');
 }
@@ -527,61 +553,121 @@ $('#t-match').addEventListener('click',e=>{
 
 /* ---------- Blind test ---------- */
 $('#o-eq').innerHTML='<i></i>'.repeat(9);
-const O_THEMES=[MIX,...THEMES];let oTheme='mix',dur=10,O=null;
-$('#o-themes').innerHTML=O_THEMES.map(t=>`<label><input type="radio" name="oth" value="${t.id}" ${t.id===oTheme?'checked':''}>${t.l}</label>`).join('');
+const GL=Object.fromEntries(GENRES);
+const FRISE_THEMES=[];
+for(const sc of ['fr','monde'])for(const [g,l] of GENRES){const d=(FRISE[sc]||{})[g];if(!d)continue;
+  FRISE_THEMES.push({id:'f-'+sc+'-'+g,l:`${l} ${sc==='fr'?'FR':'Monde'}`,items:Object.entries(d).flatMap(([y,ls])=>ls.map(x=>x+'|'+y))})}
+const uniqBase=list=>{const seen=new Set();return list.filter(x=>{const b=x.split('|')[0];if(seen.has(b))return false;seen.add(b);return true})};
+const ALL={id:'all',l:'Tout le catalogue',items:uniqBase([...THEMES.flatMap(t=>t.items),...FRISE_THEMES.flatMap(t=>t.items)])};
+const O_THEMES=[ALL,MIX,...THEMES,...FRISE_THEMES];let oTheme='all',dur=10,oDec='all',oMode='tour',O=null;
+$('#o-themes').innerHTML=O_THEMES.map(t=>`<label><input type="radio" name="oth" value="${t.id}" ${t.id===oTheme?'checked':''}>${esc(t.l)}</label>`).join('');
 $('#o-durs').innerHTML=[[5,'5 s · expert'],[10,'10 s · normal'],[30,'30 s · détente']].map(([d,l])=>`<label><input type="radio" name="od" value="${d}" ${d===dur?'checked':''}>${l}</label>`).join('');
-$('#o-themes').addEventListener('change',e=>oTheme=e.target.value);
+const DECS=[['all','Toutes'],['70','Années 70'],['80','Années 80'],['90','Années 90'],['2000','Années 2000']];
+$('#o-decs').innerHTML=DECS.map(([v,l])=>`<label><input type="radio" name="odec" value="${v}" ${v===oDec?'checked':''}>${l}</label>`).join('');
+$('#o-modes').innerHTML=[['tour','Chacun son tour'],['buzz','Buzzer : le plus rapide répond']].map(([v,l])=>`<label><input type="radio" name="omode" value="${v}" ${v===oMode?'checked':''}>${l}</label>`).join('');
+$('#o-themes').addEventListener('change',e=>{oTheme=e.target.value;countO()});
 $('#o-durs').addEventListener('change',e=>dur=+e.target.value);
+$('#o-decs').addEventListener('change',e=>{oDec=e.target.value;countO()});
+function whoO(){if(players.length>1&&oMode==='buzz')$('#o-who').textContent=`${players.length} joueurs : ${players.join(', ')}. Mode buzzer : 10 manches, tout le monde écoute. Touches : ${players.map((p,i)=>p+' = '+BUZZ_KEYS[i].toUpperCase()).join(', ')} (ou les gros boutons à l'écran).`}
+$('#o-modes').addEventListener('change',e=>{oMode=e.target.value;renderPlayers()});
+const inDec=(line,dec)=>{if(dec==='all')return true;const y=+line.split('|')[1];if(!y)return false;const d=+dec<100?1900+ +dec:+dec;return dec==='2000'?y>=2000&&y<=2010:y>=d&&y<d+10};
+const poolLines=()=>O_THEMES.find(t=>t.id===oTheme).items.filter(x=>inDec(x,oDec));
+function countO(){const n=poolLines().length;$('#o-count').textContent=n?`${n} titres disponibles avec ces choix.`:'Aucun titre pour cette combinaison : changez de thème ou de décennie.';$('#o-start').disabled=n<4}
+const PLAYED_KEY='mel-played';
+const getPlayed=()=>new Set(store.get(PLAYED_KEY,[]));
+function markPlayed(line){const p=store.get(PLAYED_KEY,[]);const b=line.split('|')[0];if(!p.includes(b)){p.push(b);store.set(PLAYED_KEY,p.slice(-800))}}
+$('#o-reset').onclick=()=>{store.set(PLAYED_KEY,[]);countO();$('#o-count').textContent+=' Historique effacé.'};
+const BUZZ_KEYS=['a','l','z','m','e','p'];
 $('#o-start').onclick=async()=>{
-  const th=O_THEMES.find(t=>t.id===oTheme);const per=players.length>1?4:10;const n=per*players.length;
+  const buzz=oMode==='buzz'&&players.length>1;
+  const n=buzz?10:(players.length>1?4:10)*players.length;
+  let lines=poolLines();if(lines.length<4)return countO();
+  const played=getPlayed();let fresh=lines.filter(x=>!played.has(x.split('|')[0]));
+  if(fresh.length<n){fresh=lines;$('#o-msg').textContent='Vous avez déjà entendu presque tout ce thème : on repart de zéro.'}
+  const rest=lines.filter(x=>!fresh.includes(x));
   $('#o-start').disabled=true;
-  const tracks=(await pickFound(th.items,Math.min(th.items.length,n+6),$('#o-msg'))).filter(t=>t.preview);
+  let tracks=(await pickFound(fresh,Math.min(fresh.length,n),$('#o-msg'))).filter(t=>t.preview);
+  // fausses réponses : on charge quelques titres en plus du même thème
+  const extra=(await pickFound(shuffle(rest.length>=12?rest:lines).filter(x=>!tracks.some(t=>t.key===x)),12,$('#o-msg'))).filter(t=>t.title);
   $('#o-start').disabled=false;
-  if(tracks.length<4){$('#o-msg').textContent="Impossible de charger les extraits depuis Deezer. Vérifiez votre connexion et réessayez.";return}
+  if(tracks.length<1||tracks.length+extra.length<4){$('#o-msg').textContent="Impossible de charger les extraits depuis Deezer. Vérifiez votre connexion et réessayez.";return}
   let order=[];while(order.length<n)order=order.concat(shuffle(tracks));
-  O={pool:tracks,rounds:order.slice(0,n),i:0,scores:players.map(()=>0),start:0,answered:false};
+  O={pool:[...tracks,...extra],rounds:order.slice(0,n),i:0,scores:players.map(()=>0),start:0,answered:false,buzz,max:buzz?n*100:n/players.length*100};
+  $('#o-buzz').classList.toggle('hide',!buzz);
+  $('#o-buzz').innerHTML=buzz?players.map((p,i)=>`<button class="bz" data-b="${i}" style="--c:${col(i)}">${esc(p)}<small>touche ${BUZZ_KEYS[i].toUpperCase()}</small></button>`).join(''):'';
   $('#o-setup').classList.add('hide');$('#o-end').classList.add('hide');$('#o-play').classList.remove('hide');
   $('#o-best').textContent=players.length===1?`Record solo : ${store.get('mel-best',0)} points`:'';
   roundO();
 };
-$('#o-quit').onclick=()=>{stopAudio();O=null;$('#o-play').classList.add('hide');$('#o-setup').classList.remove('hide')};
+$('#o-quit').onclick=()=>{stopAudio();O=null;$('#o-play').classList.add('hide');$('#o-setup').classList.remove('hide');countO()};
 function boardO(){
   const rows=players.map((p,i)=>({p,i,s:O.scores[i]})).sort((a,b)=>b.s-a.s);
   $('#o-board').innerHTML=rows.map(r=>`<li><span class="dot" style="background:${col(r.i)}"></span>${esc(r.p)}<b>${r.s}</b></li>`).join('');
 }
+function distractors(m){
+  const others=O.pool.filter(x=>x.key!==m.key&&x.title!==m.title);
+  const near=m.year?others.filter(x=>x.year&&Math.abs(x.year-m.year)<=4):[];
+  const pick=shuffle(near).slice(0,3);
+  for(const x of shuffle(others)){if(pick.length>=3)break;if(!pick.includes(x))pick.push(x)}
+  return pick;
+}
 function roundO(){
-  stopAudio();O.answered=false;O.start=0;
-  const m=O.rounds[O.i];const pi=O.i%players.length;
-  const wrong=shuffle(O.pool.filter(x=>x.key!==m.key)).slice(0,3);
-  O.choices=shuffle([m,...wrong]);
-  $('#o-turn').innerHTML=`${players.length>1?`<span class="dot" style="background:${col(pi)}"></span>${esc(players[pi])} · `:''}Manche ${O.i+1} sur ${O.rounds.length}`;
+  $('#o-play').scrollIntoView({block:'start',behavior:'smooth'});stopAudio();O.answered=false;O.start=0;O.locked=new Set();O.buzzer=null;
+  const m=O.rounds[O.i];const pi=O.i%players.length;markPlayed(m.key);
+  O.choices=shuffle([m,...distractors(m)]);
+  $('#o-turn').innerHTML=O.buzz?`Manche ${O.i+1} sur ${O.rounds.length} · tout le monde écoute`:`${players.length>1?`<span class="dot" style="background:${col(pi)}"></span>${esc(players[pi])} · `:''}Manche ${O.i+1} sur ${O.rounds.length}`;
   $('#o-prog').style.width=(O.i/O.rounds.length*100)+'%';
   $('#o-choices').innerHTML=O.choices.map((c,k)=>`<button data-c="${k}" disabled>${esc(c.title)}<small>${esc(c.artist)}</small></button>`).join('');
   $('#o-fb').textContent='Appuyez sur Écouter pour lancer l\'extrait.';$('#o-reveal').innerHTML='';
   $('#o-listen').textContent='▶ Écouter';$('#o-listen').disabled=false;
+  document.querySelectorAll('#o-buzz .bz').forEach(b=>{b.disabled=true;b.classList.remove('out','on')});
   $('#o-next').classList.add('hide');boardO();
 }
+const setChoices=on=>document.querySelectorAll('#o-choices button').forEach(b=>{if(!b.classList.contains('ko'))b.disabled=!on});
 $('#o-listen').onclick=()=>{
+  if(O.buzz&&O.buzzer!==null)return;
   playT(O.rounds[O.i],dur);
-  if(!O.start){O.start=performance.now();$('#o-fb').textContent='Quel est ce morceau ?';document.querySelectorAll('#o-choices button').forEach(b=>b.disabled=false)}
+  if(!O.start){O.start=performance.now();
+    if(O.buzz){$('#o-fb').textContent='Buzzez dès que vous reconnaissez le morceau !';document.querySelectorAll('#o-buzz .bz').forEach(b=>b.disabled=false)}
+    else{$('#o-fb').textContent='Quel est ce morceau ?';setChoices(true)}}
   $('#o-listen').textContent='↻ Réécouter';
 };
-$('#o-choices').addEventListener('click',e=>{
-  const b=e.target.closest('[data-c]');if(!b||!O||O.answered)return;O.answered=true;
-  const m=O.rounds[O.i];const pi=O.i%players.length;const ok=O.choices[+b.dataset.c].key===m.key;
-  const t=(performance.now()-O.start)/1000;
-  const pts=ok?50+Math.round(50*Math.max(0,1-t/15)):0;O.scores[pi]+=pts;
+function buzzIn(i){
+  if(!O||!O.buzz||!O.start||O.answered||O.buzzer!==null||O.locked.has(i))return;
+  O.buzzer=i;aud.pause();clearInterval(eqTimer);
+  document.querySelectorAll('#o-buzz .bz').forEach(b=>{b.disabled=true;if(+b.dataset.b===i)b.classList.add('on')});
+  $('#o-fb').innerHTML=`<span class="dot" style="background:${col(i)}"></span> ${esc(players[i])} a buzzé : à toi de répondre !`;setChoices(true);
+}
+$('#o-buzz').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)buzzIn(+b.dataset.b)});
+addEventListener('keydown',e=>{if(!O||!O.buzz||e.repeat||!document.querySelector('#v-blindtest.on')||(e.target.matches&&e.target.matches('input,textarea,select')))return;const k=BUZZ_KEYS.indexOf(e.key.toLowerCase());if(k>=0&&k<players.length){e.preventDefault();buzzIn(k)}});
+function revealO(ok,pts,t){
+  O.answered=true;const m=O.rounds[O.i];
   document.querySelectorAll('#o-choices button').forEach((x,k)=>{x.disabled=true;if(O.choices[k].key===m.key)x.classList.add('ok')});
-  if(!ok)b.classList.add('ko');
-  $('#o-fb').textContent=ok?`Bravo ! +${pts} points (${t.toFixed(1)} s)`:'Raté !';
-  $('#o-reveal').innerHTML=`${m.cover?`<img src="${esc(m.cover)}" alt="">`:''}<div><b>${esc(m.title)}</b><br>${esc(m.artist)}<br>${dzLink(m)}</div>`;
+  document.querySelectorAll('#o-buzz .bz').forEach(b=>b.disabled=true);
+  $('#o-reveal').innerHTML=`${m.cover?`<img src="${esc(m.cover)}" alt="">`:''}<div><b>${esc(m.title)}</b><br>${esc(m.artist)}${m.year?` · ${m.year}`:''}<br>${dzLink(m)}</div>`;
   playT(m);$('#o-listen').disabled=true;boardO();
   $('#o-next').textContent=O.i+1<O.rounds.length?'Manche suivante':'Voir les résultats';$('#o-next').classList.remove('hide');$('#o-next').focus();
+}
+$('#o-choices').addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]');if(!b||!O||O.answered||b.disabled)return;
+  const m=O.rounds[O.i];const ok=O.choices[+b.dataset.c].key===m.key;const t=(performance.now()-O.start)/1000;
+  const pts=ok?50+Math.round(50*Math.max(0,1-t/15)):0;
+  if(!O.buzz){const pi=O.i%players.length;O.scores[pi]+=pts;if(!ok)b.classList.add('ko');$('#o-fb').textContent=ok?`Bravo ! +${pts} points (${t.toFixed(1)} s)`:'Raté !';return revealO(ok,pts,t)}
+  const pi=O.buzzer;if(pi===null)return;
+  if(ok){O.scores[pi]+=pts;$('#o-fb').textContent=`Bravo ${players[pi]} ! +${pts} points (${t.toFixed(1)} s)`;return revealO(true,pts,t)}
+  O.scores[pi]-=20;O.locked.add(pi);b.classList.add('ko');b.disabled=true;O.buzzer=null;boardO();
+  document.querySelector(`#o-buzz [data-b="${pi}"]`).classList.add('out');
+  if(O.locked.size>=players.length){$('#o-fb').textContent='Personne n\'a trouvé !';return revealO(false,0,t)}
+  setChoices(false);
+  $('#o-fb').textContent=`Raté pour ${players[pi]} (−20). Les autres peuvent buzzer !`;
+  document.querySelectorAll('#o-buzz .bz').forEach(x=>x.disabled=O.locked.has(+x.dataset.b));
+  aud.play().catch(()=>{});
 });
 $('#o-next').onclick=()=>{O.i++;if(O.i<O.rounds.length)return roundO();endO()};
+countO();
 function endO(){
   stopAudio();$('#o-play').classList.add('hide');
-  const rows=players.map((p,i)=>({p,i,s:O.scores[i]})).sort((a,b)=>b.s-a.s);const max=O.rounds.length/players.length*100;
+  const rows=players.map((p,i)=>({p,i,s:O.scores[i]})).sort((a,b)=>b.s-a.s);const max=O.max;
   let extra='';
   if(players.length===1){const best=store.get('mel-best',0);if(rows[0].s>best){store.set('mel-best',rows[0].s);extra='<p>Nouveau record personnel !</p>'}else extra=`<p>Votre record : ${best} points.</p>`}
   $('#o-end').innerHTML=`<div class="champ"><p>${players.length>1?'Vainqueur':'Votre score'}</p><h2>${players.length>1?'🏆 '+esc(rows[0].p)+' · ':''}${rows[0].s} / ${max}</h2>${extra}
@@ -617,7 +703,7 @@ function boardA(){
   $('#a-board').innerHTML=rows.map(r=>`<li><span class="dot" style="background:${col(r.i)}"></span>${esc(r.p)}<b>${r.s}</b></li>`).join('');
 }
 function roundA(){
-  stopAudio();A.answered=false;
+  $('#a-play').scrollIntoView({block:'start',behavior:'smooth'});stopAudio();A.answered=false;
   const m=A.rounds[A.i];const pi=A.i%players.length;
   $('#a-turn').innerHTML=`${players.length>1?`<span class="dot" style="background:${col(pi)}"></span>${esc(players[pi])} · `:''}Manche ${A.i+1} sur ${A.rounds.length}`;
   $('#a-prog').style.width=(A.i/A.rounds.length*100)+'%';
@@ -653,6 +739,21 @@ $('#f-genre').innerHTML=GENRES.map(([id,l],i)=>`<label><input type="radio" name=
 function genreAvail(){const sc=document.querySelector('[name=fs]:checked').value;document.querySelectorAll('[name=fg]').forEach(r=>{const ok=!!(FRISE[sc]&&FRISE[sc][r.value]);r.disabled=!ok;r.parentNode.style.opacity=ok?1:.45;r.parentNode.title=ok?'':'Bientôt disponible';if(!ok&&r.checked){r.checked=false;document.querySelector('[name=fg]:not(:disabled)').checked=true}})}
 $('#f-scope').addEventListener('change',genreAvail);genreAvail();
 GENRES.forEach(([id,l])=>{const lab=document.querySelector(`[name=fg][value="${id}"]`).parentNode;if(!FRISE.fr[id]&&!FRISE.monde[id])lab.insertAdjacentHTML('beforeend',' <small>(bientôt)</small>')});
+function renderSaved(){
+  const all=store.get('mel-frises',[]);const box=$('#f-saved');if(!box)return;
+  box.innerHTML=all.length?`<h3>Mes frises précédentes</h3><ul class="saved">${all.map((r,k)=>`<li><span><b>${esc(r.sc==='fr'?'Français':'Monde')} · ${esc((GENRES.find(g=>g[0]===r.g)||[0,''])[1])}</b><small>${esc(r.d)} · ${r.p.length} titres</small></span><button class="alt" data-v="${k}">Voir</button><button class="alt" data-x="${k}" aria-label="Supprimer cette frise">✕</button></li>`).join('')}</ul><p class="note">Elles sont gardées dans ce navigateur uniquement.</p>`:'';
+}
+$('#f-saved').addEventListener('click',e=>{
+  const all=store.get('mel-frises',[]);const v=e.target.closest('[data-v]'),x=e.target.closest('[data-x]');
+  if(x){all.splice(+x.dataset.x,1);store.set('mel-frises',all);renderSaved();return}
+  if(!v)return;const r=all[+v.dataset.v];if(!r)return;
+  F={sc:r.sc,g:r.g,data:(FRISE[r.sc]||{})[r.g]||{},i:20,picks:{},id:r.id||null};
+  if(!F.id){F.id=Date.now();r.id=F.id;store.set('mel-frises',all)}
+  r.p.forEach(([y,artist,title,cover,link])=>F.picks[y]={key:'saved'+y,title,artist,cover:cover||'',link:link||'',preview:''});
+  $('#f-ctx').textContent=`${r.sc==='fr'?'Français':'Monde'} · ${(GENRES.find(g=>g[0]===r.g)||[0,''])[1]}`;
+  $('#f-step1').classList.add('hide');endF();
+});
+renderSaved();
 $('#f-go').onclick=()=>{
   const sc=document.querySelector('[name=fs]:checked').value,g=document.querySelector('[name=fg]:checked').value;
   F={sc,g,data:FRISE[sc][g],i:0,picks:{}};
@@ -664,7 +765,7 @@ $('#f-quit').onclick=$('#f-again').onclick=()=>{stopAudio();F=null;$('#f-play').
 const fcard=(t,k)=>`<div class="fcard ${F.picks[YEARS[F.i]]&&F.picks[YEARS[F.i]].link===t.link&&t.link?'sel':''}" data-k="${k}" role="button" tabindex="0">${coverImg(t)}<b>${esc(t.title)}</b><small>${esc(t.artist)}</small><div class="row2">${t.preview?`<button class="alt" data-p="${k}" aria-label="Écouter ${esc(t.title)}">▶</button>`:''}<button class="red" data-c="${k}">Je garde</button></div></div>`;
 let fList={};
 async function roundF(){
-  stopAudio();const y=YEARS[F.i];
+  $('#f-play').scrollIntoView({block:'start',behavior:'smooth'});stopAudio();const y=YEARS[F.i];
   $('#f-year').textContent=y;$('#f-count').textContent=`${F.i+1} / 21`;$('#f-prog').style.width=(F.i/21*100)+'%';
   $('#f-prev').disabled=F.i===0;$('#f-res').innerHTML='';$('#f-q').value='';
   const lines=F.data[y]||[];$('#f-cands').innerHTML='';
@@ -676,14 +777,16 @@ async function roundF(){
   const ny=YEARS[F.i+1];if(ny&&F.data[ny])F.data[ny].forEach(l=>resolve(l));
 }
 function pickF(t){F.picks[YEARS[F.i]]=t;stopAudio();nextF()}
-function nextF(){F.i++;if(F.i<21)roundF();else endF()}
+function nextF(){if(F.edit){F.edit=false;return endF()}F.i++;if(F.i<21)roundF();else endF()}
 function itemFromKey(k){return (k[0]==='c'?fList.c:fList.r)[+k.slice(1)]}
 for(const id of ['#f-cands','#f-res'])$(id).addEventListener('click',e=>{
   const p=e.target.closest('[data-p]');if(p){playT(itemFromKey(p.dataset.p));return}
   const c=e.target.closest('[data-c]')||e.target.closest('.fcard');if(c&&!e.target.closest('[data-p]'))pickF(itemFromKey(c.dataset.c||c.dataset.k));
 });
+for(const id of ['#f-cands','#f-res'])$(id).addEventListener('keydown',e=>{const c=e.target.closest('.fcard');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickF(itemFromKey(c.dataset.k))}});
 $('#f-prev').onclick=()=>{if(F.i>0){F.i--;roundF()}};
 $('#f-skip').onclick=()=>{delete F.picks[YEARS[F.i]];nextF()};
+$('#f-prev').title='Année précédente';
 $('#f-search').addEventListener('submit',async e=>{
   e.preventDefault();const q=$('#f-q').value.trim();if(!q)return;$('#f-res').innerHTML='<p class="note">Recherche…</p>';
   try{const d=await dz('https://api.deezer.com/search?limit=8&q='+encodeURIComponent(q));
@@ -691,16 +794,23 @@ $('#f-search').addEventListener('submit',async e=>{
     $('#f-res').innerHTML=fList.r.length?fList.r.map((t,k)=>fcard(t,'r'+k)).join(''):'<p class="note">Aucun résultat.</p>';
   }catch(err){$('#f-res').innerHTML='<p class="note">La recherche a échoué. Réessayez.</p>'}
 });
+$('#f-tl').addEventListener('click',e=>{const li=e.target.closest('li[data-y]');if(!li||!F)return;F.i=YEARS.indexOf(+li.dataset.y);F.edit=true;$('#f-end').classList.add('hide');$('#f-play').classList.remove('hide');roundF()});
+$('#f-tl').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('li[data-y]'))e.target.click()});
 function endF(){
-  $('#f-play').classList.add('hide');$('#f-end').classList.remove('hide');$('#f-expmsg').textContent='';
+  F.edit=false;stopAudio();$('#f-play').classList.add('hide');$('#f-end').classList.remove('hide');$('#f-expmsg').textContent='';
   $('#f-endctx').textContent=`${F.sc==='fr'?'Français':'Monde'} · ${GENRES.find(x=>x[0]===F.g)[1]} · ${Object.keys(F.picks).length} titres`;
-  $('#f-tl').innerHTML=YEARS.filter(y=>F.picks[y]).map(y=>{const t=F.picks[y];return `<li><span class="y">${y}</span>${t.cover?`<img src="${esc(t.cover)}" alt="">`:'<span class="ph"></span>'}<span class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span></li>`}).join('');
-  try{const all=store.get('mel-frises',[]);all.unshift({d:new Date().toLocaleDateString('fr-FR'),sc:F.sc,g:F.g,p:YEARS.filter(y=>F.picks[y]).map(y=>[y,F.picks[y].artist,F.picks[y].title])});store.set('mel-frises',all.slice(0,10))}catch(e){}
+  $('#f-tl').innerHTML=YEARS.map(y=>{const t=F.picks[y];if(!t)return `<li class="empty" data-y="${y}" role="button" tabindex="0" title="Choisir un titre pour ${y}"><span class="y">${y}</span><span class="ph"></span><span class="t"><small>Pas de titre · cliquer pour en choisir un</small></span></li>`;return `<li data-y="${y}" role="button" tabindex="0" title="Changer le titre de ${y}"><span class="y">${y}</span>${t.cover?`<img src="${esc(t.cover)}" alt="">`:'<span class="ph"></span>'}<span class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span></li>`}).join('');
+  try{const all=store.get('mel-frises',[]);const rec={d:new Date().toLocaleDateString('fr-FR'),sc:F.sc,g:F.g,p:YEARS.filter(y=>F.picks[y]).map(y=>{const t=F.picks[y];return [y,t.artist,t.title,t.cover||'',t.link||'']})};
+    if(F.id){const k=all.findIndex(r=>r.id===F.id);if(k>=0)all[k]={...rec,id:F.id};else all.unshift({...rec,id:F.id})}else{F.id=Date.now();all.unshift({...rec,id:F.id})}
+    store.set('mel-frises',all.slice(0,20))}catch(e){}
+  renderSaved();
 }
 const friseText=()=>`Ma frise 1990–2010 · ${F.sc==='fr'?'Français':'Monde'} · ${GENRES.find(x=>x[0]===F.g)[1]}\n`+YEARS.filter(y=>F.picks[y]).map(y=>`${y} : ${F.picks[y].artist} – ${F.picks[y].title}`).join('\n')+`\n\nFaite sur ${location.origin+location.pathname}`;
 $('#f-copy').onclick=async()=>{try{await navigator.clipboard.writeText(friseText());$('#f-expmsg').textContent='Liste copiée : collez-la où vous voulez.'}catch(e){$('#f-expmsg').textContent="Copie impossible dans ce navigateur."}};
 const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+const fit=(x,t,w)=>{if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
 async function drawFrise(withImg){
+  try{await document.fonts.ready}catch(e){}
   const ys=YEARS.filter(y=>F.picks[y]);const W=1080,row=96,top=230,H=top+ys.length*row+90;
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#1a1423';x.fillRect(0,0,W,H);x.fillStyle='#ff4d2e';x.fillRect(0,0,W,190);
@@ -712,11 +822,14 @@ async function drawFrise(withImg){
     x.fillStyle='#ffc83d';x.font='800 40px Rubik, sans-serif';x.fillText(y,60,Y+50);
     x.fillStyle='#ff4d2e';x.beginPath();x.arc(199,Y+36,11,0,7);x.fill();
     if(imgs[k])x.drawImage(imgs[k],232,Y,72,72);else{x.fillStyle='#2c2337';x.fillRect(232,Y,72,72)}
-    x.fillStyle='#fff';x.font='700 30px Rubik, sans-serif';x.fillText(t.title.slice(0,42),326,Y+32);
-    x.fillStyle='#b9aec4';x.font='400 24px Rubik, sans-serif';x.fillText(t.artist.slice(0,50),326,Y+64)});
+    x.fillStyle='#fff';x.font='700 30px Rubik, sans-serif';x.fillText(fit(x,t.title,W-386),326,Y+32);
+    x.fillStyle='#b9aec4';x.font='400 24px Rubik, sans-serif';x.fillText(fit(x,t.artist,W-386),326,Y+64)});
   x.fillStyle='#b9aec4';x.font='400 22px Rubik, sans-serif';x.fillText('Faite sur Mélodrome · '+location.host+location.pathname,60,H-40);
   return c;
 }
+async function friseBlob(){let c=await drawFrise(true),b=null;try{b=await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){b=null}if(!b){c=await drawFrise(false);b=await new Promise(r=>c.toBlob(r,'image/png'))}return b}
+if(navigator.canShare&&navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]}))$('#f-share').hidden=false;
+$('#f-share').onclick=async()=>{try{const b=await friseBlob();await navigator.share({files:[new File([b],'ma-frise-1990-2010.png',{type:'image/png'})],title:'Ma frise 1990–2010',text:friseText()})}catch(e){}};
 $('#f-png').onclick=async()=>{
   $('#f-expmsg').textContent="Préparation de l'image…";
   let c=await drawFrise(true),blob=null;
