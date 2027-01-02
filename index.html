@@ -17,7 +17,7 @@ function quota(){try{var d=new Date().toISOString().slice(0,10),q=(localStorage.
 function send(type,msg,stack,lvl){try{
 msg=clean(msg);var k=type+msg;if(SKIP.test(type+": "+msg)||/extension:\/\//.test(stack||"")||seen[k]||n>=5)return;seen[k]=1;if(!quota())return;n++;
 var id=hex(32),now=new Date().toISOString(),f=frames(stack),ex={type:String(type||"Error").slice(0,60),value:msg,mechanism:{type:"onerror",handled:false}};if(f.length)ex.stacktrace={frames:f};
-var ev={event_id:id,timestamp:now,platform:"javascript",level:lvl||"error",release:"melodrome@029025cd",environment:"production",sdk:{name:"melodrome.mini",version:"1.0.0",settings:{infer_ip:"never"}},exception:{values:[ex]},request:{url:location.origin+location.pathname,headers:{"User-Agent":navigator.userAgent}},tags:{page:page(),ecran:screen.width+"x"+screen.height,langue:(navigator.language||"").slice(0,5)}};
+var ev={event_id:id,timestamp:now,platform:"javascript",level:lvl||"error",release:"melodrome@4cb57b0f",environment:"production",sdk:{name:"melodrome.mini",version:"1.0.0",settings:{infer_ip:"never"}},exception:{values:[ex]},request:{url:location.origin+location.pathname,headers:{"User-Agent":navigator.userAgent}},tags:{page:page(),ecran:screen.width+"x"+screen.height,langue:(navigator.language||"").slice(0,5)}};
 var b=JSON.stringify({event_id:id,sent_at:now})+"\n"+JSON.stringify({type:"event"})+"\n"+JSON.stringify(ev)+"\n",r=new XMLHttpRequest();r.open("POST",U,true);r.setRequestHeader("Content-Type","text/plain;charset=UTF-8");r.onerror=function(){};r.send(b)}catch(e){}}
 window.addEventListener("error",function(e){var t=e.target;if(t&&t!==window&&t.tagName){if(t.tagName==="SCRIPT"&&t.src&&t.src.indexOf(location.origin)===0)send("FichierNonCharge",t.src.split("?")[0].split("/").pop());return}
 var x=e.error;send(x&&x.name||"Error",x&&x.message||e.message,x&&x.stack||(e.filename?"@"+e.filename+":"+e.lineno+":"+e.colno:""))},true);
@@ -1383,7 +1383,7 @@ window.__f62={keys:()=>Object.keys(LINE),data,open,ready:READY,draw,go,st:()=>V,
 /* fix105 (2/1) : la vitrine devient un flight case en 3D (js/valise.js, chargé à la demande) */
 {const $=e,esc=t,store=s,VEN=jr,RT=zr,CITY=Pr,RW=Hr,ORD=zc,OB=Ac,HO=Pc,CARDS=fi,CID=pi,RAR=ii,GC=ci,IMG=Jr,FL=Qr,OLD=f60Mount;
 const EN=()=>"en"===(store.get("mel-set",{})||{}).lang,L=(f,g)=>EN()?g:f;
-const VJS="./js/valise.js?v=b58ab765",CV=m=>`https://cdn-images.dzcdn.net/images/cover/${m}/1000x1000-000000-80-0-0.jpg`;
+const VJS="./js/valise.js?v=507809ff",CV=m=>`https://cdn-images.dzcdn.net/images/cover/${m}/1000x1000-000000-80-0-0.jpg`;
 const KEY="mel-val";/* choix du joueur : {emplacement: identifiant} */
 const SN={v:["Le vinyle","Vinyl"],m:["Le micro","Microphone"],c:["Le CD","CD"],k1:["Cassette 1","Tape 1"],k2:["Cassette 2","Tape 2"],a:["La carte","Card"],p1:["Affiche 1","Poster 1"],p2:["Affiche 2","Poster 2"],ph:["Grande photo","Large photo"],po:["Polaroid","Polaroid"],s1:["Autocollant 1","Sticker 1"],s2:["Autocollant 2","Sticker 2"],s3:["Autocollant 3","Sticker 3"],s4:["Autocollant 4","Sticker 4"]},SK=Object.keys(SN),sn=k=>L(...SN[k]);
 const H=x=>{let h=7;for(const c of String(x))h=(h*31+c.charCodeAt(0))>>>0;return h};
@@ -1447,7 +1447,7 @@ const lib=()=>MOD||(MOD=Promise.all([import(VJS),font()]).then(x=>x[0]).catch(e=
 
 /* ===== l'aperçu sur le profil et la Tournée ===== */
 let still=null,busy=null;/* une seule image, partagée par les deux pages */
-const ck=g=>"/valise-"+H(g)+H(g+"b")+"-b58ab765";
+const ck=g=>"/valise-"+H(g)+H(g+"b")+"-507809ff";
 async function cached(g,blob){try{const c=await caches.open("mel-valise");if(blob){for(const k of await c.keys())await c.delete(k);await c.put(ck(g),new Response(blob));return}const r=await c.match(ck(g));return r?await r.blob():null}catch(e){return null}}
 async function preview(){const g=sig();if(still&&still.g===g)return still.u;if(busy)return busy;busy=(async()=>{let b=await cached(g);if(!b){const m=await lib(),v=new m.Valise;try{v.size(1100,560,1);const S=await spec("h");await v.build(S);v.go(v.home(14,14),0);await v.shot(20);b=await new Promise(r=>v.cv.toBlob(r,"image/jpeg",.9));if(b&&Object.values(S.slots).every(x=>!x||x.miss||!x.card||x.img))cached(g,b)}finally{v.kill()}}if(!b)throw new Error("valise: image");if(still)URL.revokeObjectURL(still.u);still={g,u:URL.createObjectURL(b)};return still.u})();try{return await busy}finally{busy=null}}
 const seen="IntersectionObserver"in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){seen.unobserve(x.target);fill(x.target)}}),{rootMargin:"200px"}):null;
